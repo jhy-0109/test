@@ -1,0 +1,938 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday English Activities</title>
+<style>
+:root {
+  --blue: #315f9e;
+  --ink: #243247;
+  --line: #dbe4ef;
+  --bg: #f4f7fb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 Arial, sans-serif;
+}
+.app {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+header {
+  background: linear-gradient(120deg, #315f9e, #638cc4);
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+}
+header h1 { margin: 0; }
+header p { margin: 4px 0 0; }
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: var(--blue);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+button:active { transform: scale(.98); }
+button.secondary, .tab {
+  background: #e8eef7;
+  color: #29466e;
+}
+.tab.active {
+  background: var(--blue);
+  color: white;
+}
+.review, .card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+}
+.review { border: 2px solid #c9d9ef; }
+.review h2 {
+  color: var(--blue);
+  margin: 0 0 10px;
+}
+.reviewgrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+}
+.words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 14px;
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.words strong { color: #234f88; }
+.grammar { padding-left: 20px; margin: 0; }
+.grammar li { margin: 3px 0; }
+.page { display: none; }
+.page.active { display: block; }
+.eyebrow {
+  color: var(--blue);
+  font-size: .8rem;
+  font-weight: bold;
+  letter-spacing: .06em;
+}
+.story { line-height: 1.85; }
+.story strong {
+  color: #214f8b;
+  background: #edf4ff;
+}
+.note {
+  color: #64748b;
+  font-size: .9rem;
+}
+.meaning {
+  background: #fff5d9;
+  padding: 14px;
+  border-radius: 10px;
+}
+.question {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.question p {
+  font-weight: bold;
+  margin: 0 0 8px;
+}
+.question textarea {
+  width: 100%;
+  min-height: 65px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+.feedback {
+  font-size: .9rem;
+  font-weight: bold;
+  margin-top: 5px;
+}
+.correct { color: #187344; }
+.incorrect { color: #b45309; }
+.promptgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.prompt {
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 10px;
+}
+.prompt p {
+  font-weight: bold;
+  margin: 0 0 6px;
+}
+input[type=text], textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+textarea { min-height: 130px; }
+.frame {
+  background: #edf4ff;
+  border-left: 4px solid var(--blue);
+  padding: 13px;
+  border-radius: 8px;
+}
+.output {
+  white-space: pre-wrap;
+  background: #eaf7ef;
+  padding: 14px;
+  border-radius: 9px;
+  margin-top: 12px;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+.audio-box {
+  background: #f4f7fb;
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+.audio-buttons {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.audio-status {
+  font-size: .9rem;
+  color: #52647c;
+  margin-top: 8px;
+}
+.seek-area { margin-top: 14px; }
+.seek-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: .9rem;
+  font-weight: bold;
+}
+input[type=range] {
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.volume-area { margin-top: 12px; }
+.translation {
+  background: #f8fafc;
+  border-left: 4px solid #8ba8ce;
+  border-radius: 8px;
+  padding: 14px;
+  line-height: 1.9;
+}
+.translation p { margin: 0 0 14px; }
+.translation p:last-child { margin-bottom: 0; }
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+}
+@media(max-width:700px) {
+  .app { padding: 12px; }
+  header { padding: 20px; }
+  header h1 { font-size: 1.5rem; }
+  .reviewgrid, .promptgrid { grid-template-columns: 1fr; }
+  .words { grid-template-columns: 1fr 1fr; }
+  .tabs { flex-direction: column; }
+  .tab { width: 100%; }
+  .card, .review { padding: 15px; }
+  button { min-height: 42px; }
+  .audio-buttons button { flex: 1; }
+}
+@media(max-width:400px) {
+  .words { grid-template-columns: 1fr; }
+}
+</style>
+
+<style>
+:root{--bg:#fffaf2;--line:#f0e2dc;--main:#a94d6e;--blue:#a94d6e;--soft:#fff0f4;--ink:#70564e}
+html{background:#fffaf2;color:#70564e;font:16px/1.55 "Pretendard","Noto Sans KR",Arial,sans-serif}
+body{background-color:#fffaf2;color:#70564e;font-family:"Pretendard","Noto Sans KR",Arial,sans-serif}
+button,input,select,textarea{font-family:inherit}
+button,.btn,.tab,.top-tab{border-radius:13px}
+:focus-visible{outline:3px solid #a94d6e;outline-offset:2px}
+.card,.panel,.review{border-color:#f0e2dc;border-radius:22px;box-shadow:0 8px 24px #70564e17}
+header{background:linear-gradient(120deg,#ffe4eb,#fff0d9);color:#70564e;border-radius:25px;box-shadow:0 8px 24px #70564e17}
+button.secondary,.tab{background:#fff0f4;color:#895167}
+.tab.active{color:white}.story strong{color:#983e60;background:#fff0f4}
+.words strong{color:#983e60}.note{color:#81685f}.tabs{flex-wrap:wrap}
+</style>
+<style>
+:root{--accent:#345f98;--tint:#eaf4ff;--line:#d5e5f8;--main:var(--accent);--rose:var(--accent);--blue:var(--accent);--soft:var(--tint);--pink2:var(--tint)}
+html,body{font:16px/1.6 "Pretendard","Noto Sans KR",Arial,sans-serif;color:#433b39}
+body{background:#fffaf2}
+header,.wrap>h1{background:linear-gradient(115deg,var(--tint),#fff9ee);color:#433b39;border:1px solid var(--line);border-radius:24px}
+header h1,.wrap>h1{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.25;color:var(--accent)}
+.card,.panel,.review,article#app{border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px #70564e17}
+button,input,select,textarea{font-family:inherit}
+button,.btn,.tab,.top-tab{border-radius:13px}
+button.primary,.tab.active,.top-tab.active,#count{background:var(--accent);border-color:var(--accent);color:#fff}
+button.secondary,.mic,.btn:not(.primary):not(.green):not(.yellow):not(.danger):not(.gray),.opt.sel{background:var(--tint);color:var(--accent);border-color:var(--line)}
+summary{color:var(--accent);font-weight:700;cursor:pointer}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <h1>Birthday English Activities</h1>
+  <p>Read a birthday story and write about a birthday.</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" id="tab1" onclick="showPage(1)">
+    Page 1 · Birthday Surprise
+  </button>
+  <button class="tab" id="tab2" onclick="showPage(2)">
+    Page 2 · My Birthday Story
+  </button>
+</nav>
+
+<!-- REVIEW CORNER: ALWAYS VISIBLE -->
+<aside class="review">
+  <h2>Review Corner</h2>
+  <div class="reviewgrid">
+
+    <section>
+      <h3>Useful Words</h3>
+      <ul class="words">
+        <li><strong>secret</strong> — 비밀의</li>
+        <li><strong>early</strong> — 일찍, 이른</li>
+        <li><strong>luck</strong> — 운, 행운</li>
+        <li><strong>surprise</strong> — 놀라움, 깜짝 선물</li>
+        <li><strong>seaweed</strong> — 해초, 미역</li>
+        <li><strong>remind</strong> — 생각나게 하다</li>
+        <li><strong>life</strong> — 생명, 삶</li>
+        <li><strong>cut</strong> — 자르다</li>
+        <li><strong>hang</strong> — 걸다</li>
+        <li><strong>hit</strong> — 치다</li>
+        <li><strong>pull</strong> — 당기다</li>
+        <li><strong>wish</strong> — 소원, 바라다</li>
+        <li><strong>blow out</strong> — 불어서 끄다</li>
+        <li><strong>tradition</strong> — 전통</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Grammar Review</h3>
+      <ul class="grammar">
+        <li><b>Who</b> — asks about a person. <i>Who is your friend?</i></li>
+        <li><b>What</b> — asks about a thing or action. <i>What do you eat?</i></li>
+        <li><b>When</b> — asks about time. <i>When is your birthday?</i></li>
+        <li><b>Where</b> — asks about a place. <i>Where is the party?</i></li>
+        <li><b>Why</b> — asks for a reason. <i>Why are you happy?</i></li>
+        <li><b>How</b> — asks about a way or feeling. <i>How do you feel?</i></li>
+      </ul>
+      <p><b>Ordinal numbers:</b> first, second, third, fourth, fifth</p>
+      <p class="note">Example: My birthday is on May 3rd.</p>
+    </section>
+
+  </div>
+</aside>
+
+<main>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+
+  <div class="card">
+    <div class="eyebrow">Page 1 · Reading</div>
+    <h2>Birthday Surprise Around the World</h2>
+    <p class="note">Read the story. The blue words are in the Review Corner.</p>
+
+    <div id="storyEnglish" class="story">
+      <p>
+        It is the last week of the International Youth Camp. Tomorrow is July 15th. It is Hajun’s birthday! That evening, his friends make a <strong>secret</strong> plan. “Let’s have a party for Hajun,” says Diego.
+      </p>
+      <p>
+        At dinner, Mei says, “Happy birthday, Hajun! You’re thirteen tomorrow!” Lena stops her. “No, no! Don’t say it <strong>early</strong>!” “Why not?” Mei asks. “Because in Germany, an early ‘happy birthday’ brings bad <strong>luck</strong>,” Lena says. Everyone laughs. “Okay, let’s wait until tomorrow!”
+      </p>
+      <p>
+        The next morning, Hajun gets a <strong>surprise</strong>. The camp cook gives him a bowl of <strong>seaweed</strong> soup. “In Korea, we eat seaweed soup on our birthday,” Hajun says. “Why?” asks Lucas. “Because mothers eat it after they have a baby. It <strong>reminds</strong> us of our moms.”
+      </p>
+      <p>
+        At lunch, Mei brings a big bowl of long noodles. “In China, we eat long noodles on birthdays.” “Why are they so long?” Hajun asks. “Long noodles mean a long <strong>life</strong>. So don’t <strong>cut</strong> them!” Hajun eats a very long noodle. Everyone claps.
+      </p>
+      <p>
+        In the evening, Diego <strong>hangs</strong> a colorful piñata. “In Mexico, we <strong>hit</strong> a piñata at birthday parties.” Hajun covers his eyes and swings a stick. Pop! Candy falls everywhere. Then Lucas gently <strong>pulls</strong> Hajun’s ear. “One, two, three … thirteen!” “Ouch! What are you doing?” “In Brazil, we pull the birthday person’s ear, once for each year!”
+      </p>
+      <p>
+        Finally, the friends bring a cake with thirteen candles. “Make a <strong>wish</strong>!” they shout. Hajun closes his eyes and makes a wish. Then he <strong>blows out</strong> the candles. “This is my best birthday! I have birthday <strong>traditions</strong> from five countries.” Lena smiles. “Now I can say it. Happy birthday, Hajun!”
+      </p>
+    </div>
+
+    <div id="storyKorean" class="translation" hidden>
+      <p>
+        국제 청소년 캠프의 마지막 주입니다. 내일은 7월 15일입니다. 하준이의 생일입니다! 그날 저녁, 친구들은 비밀 계획을 세웁니다. “하준이를 위한 파티를 열자.” 디에고가 말합니다.
+      </p>
+      <p>
+        저녁 식사 시간에 메이가 말합니다. “생일 축하해, 하준아! 내일이면 열세 살이네!” 레나가 메이를 말립니다. “안 돼, 안 돼! 너무 일찍 말하지 마!” “왜?” 메이가 묻습니다. 레나가 말합니다. “독일에서는 생일을 미리 축하하면 불운이 온대.” 모두 웃습니다. “알았어. 내일까지 기다리자!”
+      </p>
+      <p>
+        다음 날 아침, 하준은 깜짝 선물을 받습니다. 캠프 요리사가 그에게 미역국 한 그릇을 줍니다. 하준이 말합니다. “한국에서는 생일에 미역국을 먹어요.” 루카스가 묻습니다. “왜요?” “어머니들은 아기를 낳은 후에 미역국을 먹어요. 미역국은 우리에게 엄마를 생각나게 해요.”
+      </p>
+      <p>
+        점심시간에 메이는 긴 국수가 담긴 큰 그릇을 가져옵니다. “중국에서는 생일에 긴 국수를 먹어.” 하준이 묻습니다. “왜 그렇게 길어?” “긴 국수는 장수를 의미해. 그러니까 자르면 안 돼!” 하준은 아주 긴 국수를 먹습니다. 모두 박수를 칩니다.
+      </p>
+      <p>
+        저녁에 디에고는 알록달록한 피냐타를 겁니다. “멕시코에서는 생일 파티에서 피냐타를 쳐.” 하준은 눈을 가리고 막대기를 휘두릅니다. 펑! 사탕이 사방으로 떨어집니다. 그러고 나서 루카스는 하준의 귀를 부드럽게 당깁니다. “하나, 둘, 셋…… 열셋!” “아야! 뭐 하는 거야?” “브라질에서는 생일인 사람의 나이만큼 귀를 당기는 풍습이 있어!”
+      </p>
+      <p>
+        마침내 친구들은 초 열세 개가 꽂힌 케이크를 가져옵니다. “소원을 빌어!” 친구들이 외칩니다. 하준은 눈을 감고 소원을 빕니다. 그리고 촛불을 불어서 끕니다. “정말 최고의 생일이야! 다섯 나라의 생일 전통을 경험했어.” 레나가 웃으며 말합니다. “이제 말해도 되겠다. 생일 축하해, 하준아!”
+      </p>
+    </div>
+
+    <div class="toolbar">
+      <button class="secondary" id="translationButton" onclick="toggleTranslation()">
+        Show Korean Translation
+      </button>
+    </div>
+
+    <!-- AUDIO PLAYER -->
+    <div class="audio-box">
+      <h3>Listen to the Story</h3>
+
+      <div class="audio-buttons">
+        <button id="playButton" onclick="togglePlayback()">▶ Play</button>
+        <button class="secondary" onclick="restartPlayback()">↻ Restart</button>
+      </div>
+
+      <div class="audio-status" id="audioStatus" aria-live="polite">
+        Ready
+      </div>
+
+      <div class="seek-area">
+        <div class="seek-label">
+          <span id="paragraphLabel">Paragraph 1 of 6</span>
+          <span id="seekPercent">0%</span>
+        </div>
+        <input
+          type="range"
+          id="seekBar"
+          min="0"
+          max="5"
+          step="1"
+          value="0"
+          aria-label="Playback position"
+          oninput="previewSeek()"
+          onchange="seekToParagraph()"
+        >
+        <p class="note">Drag the bar to choose a paragraph.</p>
+      </div>
+
+      <div class="volume-area">
+        <label for="volumeBar"><b>🔊 Volume</b></label>
+        <input
+          type="range"
+          id="volumeBar"
+          min="0"
+          max="1"
+          step="0.1"
+          value="1"
+          aria-label="Volume"
+        >
+      </div>
+
+      <p class="note">
+        You can move through the story one paragraph at a time.
+        Volume changes apply from the next paragraph.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What Does the Story Tell Us?</h2>
+    <p>
+      The story is about Hajun’s birthday at an international camp.
+      His friends share birthday customs from different countries.
+      They eat special food, play a game, and enjoy a birthday cake together.
+    </p>
+    <p>
+      Each country has its own birthday customs.
+      These customs show love, good wishes, and care for family and friends.
+    </p>
+  </div>
+
+  <!-- SHORT ANSWER QUIZ -->
+  <div class="card">
+    <h2>Check Your Understanding</h2>
+    <p class="note">
+      Answer each question in English. Write a complete sentence when you can.
+    </p>
+
+    <div class="question">
+      <p>1. When is Hajun’s birthday?</p>
+      <textarea id="answer1" placeholder="Write your answer here..."></textarea>
+      <div class="feedback" id="feedback1"></div>
+    </div>
+
+    <div class="question">
+      <p>2. Why does Lena stop Mei?</p>
+      <textarea id="answer2" placeholder="Write your answer here..."></textarea>
+      <div class="feedback" id="feedback2"></div>
+    </div>
+
+    <div class="question">
+      <p>3. Why do Koreans eat seaweed soup on birthdays?</p>
+      <textarea id="answer3" placeholder="Write your answer here..."></textarea>
+      <div class="feedback" id="feedback3"></div>
+    </div>
+
+    <div class="question">
+      <p>4. What do long noodles mean?</p>
+      <textarea id="answer4" placeholder="Write your answer here..."></textarea>
+      <div class="feedback" id="feedback4"></div>
+    </div>
+
+    <div class="question">
+      <p>5. How many times does Lucas pull Hajun’s ear?</p>
+      <textarea id="answer5" placeholder="Write your answer here..."></textarea>
+      <div class="feedback" id="feedback5"></div>
+    </div>
+
+    <div class="question">
+      <p>6. What does Hajun do before he blows out the candles?</p>
+      <textarea id="answer6" placeholder="Write your answer here..."></textarea>
+      <div class="feedback" id="feedback6"></div>
+    </div>
+
+    <div class="toolbar">
+      <button onclick="checkReading()">Check Answers</button>
+      <button class="secondary" onclick="resetReading()">Try Again</button>
+    </div>
+    <p id="score" aria-live="polite"></p>
+  </div>
+
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+
+  <div class="card">
+    <div class="eyebrow">Page 2 · Writing</div>
+    <h2>My Birthday Story &amp; Plan</h2>
+    <p>Choose one topic. Write about a birthday in your life.</p>
+
+    <label>
+      <input type="radio" name="writingTopic" value="past" checked onchange="updateFrame()">
+      My Past Birthday
+    </label>
+    <br>
+    <label>
+      <input type="radio" name="writingTopic" value="future" onchange="updateFrame()">
+      My Next Birthday
+    </label>
+  </div>
+
+  <div class="card">
+    <h3>1. Get Ideas</h3>
+    <p class="note">Write a few words. Use these questions to help you.</p>
+
+    <div class="promptgrid">
+      <div class="prompt">
+        <p>When?</p>
+        <input type="text" id="ideaWhen" placeholder="Example: May 3rd">
+      </div>
+      <div class="prompt">
+        <p>Who?</p>
+        <input type="text" id="ideaWho" placeholder="Example: my family">
+      </div>
+      <div class="prompt">
+        <p>What?</p>
+        <input type="text" id="ideaWhat" placeholder="Example: ate pizza">
+      </div>
+      <div class="prompt">
+        <p>How did / will you feel?</p>
+        <input type="text" id="ideaHow" placeholder="Example: happy">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>2. Use These Sentences</h3>
+    <div class="frame" id="sentenceFrame">
+      My birthday was on ____.<br>
+      I celebrated with ____.<br>
+      We ____.<br>
+      I felt ____.<br>
+      It was a wonderful birthday!
+    </div>
+    <p class="note">You can change the sentences and add your own ideas.</p>
+  </div>
+
+  <div class="card">
+    <h3>3. Write Your Paragraph</h3>
+    <p>Write a short paragraph about your birthday.</p>
+    <textarea id="finalWriting" placeholder="My birthday was on ..."></textarea>
+
+    <div class="toolbar">
+      <button onclick="showWriting()">Show My Writing</button>
+      <button class="secondary" onclick="copyWriting()">Copy</button>
+      <button class="secondary" onclick="downloadWriting()">Download</button>
+      <button class="secondary" onclick="clearWriting()">Clear</button>
+    </div>
+
+    <div id="writingOutput" class="output" hidden></div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>Read · Listen · Think · Write</footer>
+</div>
+
+<script>
+// PAGE NAVIGATION
+function showPage(n) {
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.getElementById('tab' + n).classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ENGLISH / KOREAN TRANSLATION
+function toggleTranslation() {
+  const english = document.getElementById('storyEnglish');
+  const korean = document.getElementById('storyKorean');
+  const button = document.getElementById('translationButton');
+
+  const showKorean = korean.hidden;
+
+  korean.hidden = !showKorean;
+  english.hidden = showKorean;
+
+  button.textContent = showKorean
+    ? 'Show English Passage'
+    : 'Show Korean Translation';
+}
+
+// AUDIO: PARAGRAPH-BASED SPEECH
+const storyParagraphs = [
+  "It is the last week of the International Youth Camp. Tomorrow is July 15th. It is Hajun’s birthday! That evening, his friends make a secret plan. Let’s have a party for Hajun, says Diego.",
+  "At dinner, Mei says, Happy birthday, Hajun! You’re thirteen tomorrow! Lena stops her. No, no! Don’t say it early! Why not? Mei asks. Because in Germany, an early happy birthday brings bad luck, Lena says. Everyone laughs. Okay, let’s wait until tomorrow!",
+  "The next morning, Hajun gets a surprise. The camp cook gives him a bowl of seaweed soup. In Korea, we eat seaweed soup on our birthday, Hajun says. Why? asks Lucas. Because mothers eat it after they have a baby. It reminds us of our moms.",
+  "At lunch, Mei brings a big bowl of long noodles. In China, we eat long noodles on birthdays. Why are they so long? Hajun asks. Long noodles mean a long life. So don’t cut them! Hajun eats a very long noodle. Everyone claps.",
+  "In the evening, Diego hangs a colorful piñata. In Mexico, we hit a piñata at birthday parties. Hajun covers his eyes and swings a stick. Pop! Candy falls everywhere. Then Lucas gently pulls Hajun’s ear. One, two, three, thirteen! Ouch! What are you doing? In Brazil, we pull the birthday person’s ear, once for each year!",
+  "Finally, the friends bring a cake with thirteen candles. Make a wish! they shout. Hajun closes his eyes and makes a wish. Then he blows out the candles. This is my best birthday! I have birthday traditions from five countries. Lena smiles. Now I can say it. Happy birthday, Hajun!"
+];
+
+let currentParagraph = 0;
+let isPlaying = false;
+let isPaused = false;
+let speechToken = 0;
+
+function updateAudioDisplay() {
+  document.getElementById('paragraphLabel').textContent =
+    `Paragraph ${currentParagraph + 1} of ${storyParagraphs.length}`;
+
+  document.getElementById('seekBar').value = currentParagraph;
+
+  const percent = Math.round(
+    (currentParagraph / (storyParagraphs.length - 1)) * 100
+  );
+
+  document.getElementById('seekPercent').textContent = percent + '%';
+}
+
+function previewSeek() {
+  const value = Number(document.getElementById('seekBar').value);
+
+  document.getElementById('paragraphLabel').textContent =
+    `Paragraph ${value + 1} of ${storyParagraphs.length}`;
+
+  const percent = Math.round(
+    (value / (storyParagraphs.length - 1)) * 100
+  );
+
+  document.getElementById('seekPercent').textContent = percent + '%';
+}
+
+function updatePlaybackButton() {
+  const button = document.getElementById('playButton');
+  button.textContent = isPlaying ? 'Ⅱ Pause' : '▶ Play';
+}
+
+function speakParagraph(index, token) {
+  if (token !== speechToken) return;
+
+  if (index >= storyParagraphs.length) {
+    isPlaying = false;
+    isPaused = false;
+    currentParagraph = storyParagraphs.length - 1;
+    updateAudioDisplay();
+    updatePlaybackButton();
+    document.getElementById('audioStatus').textContent = 'Finished';
+    return;
+  }
+
+  currentParagraph = index;
+  updateAudioDisplay();
+
+  const utterance = new SpeechSynthesisUtterance(storyParagraphs[index]);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.88;
+  utterance.volume = Number(document.getElementById('volumeBar').value);
+
+  utterance.onstart = () => {
+    if (token !== speechToken) return;
+    document.getElementById('audioStatus').textContent = 'Playing';
+  };
+
+  utterance.onend = () => {
+    if (token !== speechToken || !isPlaying) return;
+    speakParagraph(index + 1, token);
+  };
+
+  utterance.onerror = () => {
+    if (token !== speechToken) return;
+    isPlaying = false;
+    isPaused = false;
+    updatePlaybackButton();
+    document.getElementById('audioStatus').textContent = 'Playback Error';
+  };
+
+  speechSynthesis.speak(utterance);
+}
+
+function startFromCurrent() {
+  if (!('speechSynthesis' in window)) {
+    alert('Sorry, audio is not available in this browser.');
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  speechToken++;
+  isPlaying = true;
+  isPaused = false;
+
+  updatePlaybackButton();
+  speakParagraph(currentParagraph, speechToken);
+}
+
+function togglePlayback() {
+  if (!('speechSynthesis' in window)) {
+    alert('Sorry, audio is not available in this browser.');
+    return;
+  }
+
+  if (isPlaying && !isPaused) {
+    speechSynthesis.pause();
+    isPaused = true;
+    isPlaying = false;
+    updatePlaybackButton();
+    document.getElementById('audioStatus').textContent = 'Paused';
+    return;
+  }
+
+  if (isPaused && speechSynthesis.paused) {
+    speechSynthesis.resume();
+    isPaused = false;
+    isPlaying = true;
+    updatePlaybackButton();
+    document.getElementById('audioStatus').textContent = 'Playing';
+    return;
+  }
+
+  startFromCurrent();
+}
+
+function restartPlayback() {
+  currentParagraph = 0;
+  updateAudioDisplay();
+  startFromCurrent();
+}
+
+function seekToParagraph() {
+  const value = Number(document.getElementById('seekBar').value);
+
+  currentParagraph = value;
+  updateAudioDisplay();
+
+  if (isPlaying || isPaused) {
+    startFromCurrent();
+  } else {
+    document.getElementById('audioStatus').textContent = 'Ready';
+  }
+}
+
+// Stop speech if the page is closed or reloaded
+window.addEventListener('beforeunload', () => {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+});
+
+// READING QUIZ
+const acceptedAnswers = [
+  [
+    "july 15",
+    "15th of july"
+  ],
+  [
+    "bad luck",
+    "birthday wish brings bad luck",
+    "early birthday",
+    "because an early birthday wish brings bad luck"
+  ],
+  [
+    "mothers",
+    "their mothers",
+    "reminds them of their mothers",
+    "because it reminds them of their mothers"
+  ],
+  [
+    "long life",
+    "a long life"
+  ],
+  [
+    "thirteen",
+    "13",
+    "13 times",
+    "thirteen times"
+  ],
+  [
+    "makes a wish",
+    "he makes a wish",
+    "make a wish",
+    "a wish"
+  ]
+];
+
+function normalizeAnswer(text) {
+  return text
+    .toLowerCase()
+    .replace(/[.,!?']/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function checkReading() {
+  let score = 0;
+
+  for (let i = 1; i <= 6; i++) {
+    const answer = normalizeAnswer(
+      document.getElementById('answer' + i).value
+    );
+
+    const feedback = document.getElementById('feedback' + i);
+
+    if (!answer) {
+      feedback.textContent = 'Please write an answer.';
+      feedback.className = 'feedback incorrect';
+      continue;
+    }
+
+    const accepted = acceptedAnswers[i - 1];
+
+    const isCorrect = accepted.some(item =>
+      answer.includes(normalizeAnswer(item))
+    );
+
+    if (isCorrect) {
+      feedback.textContent = 'Correct!';
+      feedback.className = 'feedback correct';
+      score++;
+    } else {
+      feedback.textContent = 'Try again. Read the story and check your answer.';
+      feedback.className = 'feedback incorrect';
+    }
+  }
+
+  readingScore=score;
+  document.getElementById('score').textContent =
+    'Your score: ' + score + ' / 6';
+}
+
+function resetReading() {
+  for (let i = 1; i <= 6; i++) {
+    document.getElementById('answer' + i).value = '';
+
+    const feedback = document.getElementById('feedback' + i);
+    feedback.textContent = '';
+    feedback.className = 'feedback';
+  }
+
+  document.getElementById('score').textContent = '';
+}
+
+// WRITING PAGE
+function updateFrame() {
+  const future =
+    document.querySelector('input[name=writingTopic]:checked').value === 'future';
+
+  document.getElementById('sentenceFrame').innerHTML = future
+    ? 'My birthday is on ____.<br>I want to celebrate with ____.<br>I want to ____.<br>I hope I will feel ____.<br>I think it will be a wonderful birthday!'
+    : 'My birthday was on ____.<br>I celebrated with ____.<br>We ____.<br>I felt ____.<br>It was a wonderful birthday!';
+
+  document.getElementById('finalWriting').placeholder =
+    future ? 'My birthday is on ...' : 'My birthday was on ...';
+}
+
+function showWriting() {
+  const text = document.getElementById('finalWriting').value.trim();
+  const output = document.getElementById('writingOutput');
+
+  output.hidden = false;
+  output.textContent = text || 'Your writing will appear here.';
+}
+
+async function copyWriting() {
+  const text = document.getElementById('finalWriting').value;
+
+  if (!text.trim()) {
+    alert('Write something first.');
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert('Your writing has been copied.');
+  } catch (error) {
+    alert('Copy is not available here. Please select and copy your writing.');
+  }
+}
+
+function downloadWriting() {
+  const text = document.getElementById('finalWriting').value;
+
+  if (!text.trim()) {
+    alert('Write something first.');
+    return;
+  }
+
+  const url = URL.createObjectURL(
+    new Blob([text], { type: 'text/plain;charset=utf-8' })
+  );
+
+  const link = document.createElement('a');
+  link.href = url;
+  writingCompleted=true;
+  link.download = 'my-birthday-writing.txt';
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function clearWriting() {
+  document.getElementById('finalWriting').value = '';
+  document.getElementById('writingOutput').hidden = true;
+  document.getElementById('writingOutput').textContent = '';
+}
+
+// INITIALIZE
+updateAudioDisplay();
+updateFrame();
+window.addEventListener('lessonpause',()=>{
+  if (!isPlaying && !isPaused) return;
+  speechToken++;
+  isPlaying=false;
+  isPaused=false;
+  window.speechSynthesis?.cancel();
+  updatePlaybackButton();
+  document.getElementById('audioStatus').textContent='Ready';
+});
+let readingScore=null,writingCompleted=false;
+window.lessonMetrics=()=>{
+ const result={};
+ if(readingScore!==null)result.reading_score=readingScore;
+ if(writingCompleted||document.getElementById('finalWriting').value.trim())result.writing_completed=1;
+ return result;
+};
+</script>
+
+</body>
+</html>

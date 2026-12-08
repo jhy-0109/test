@@ -1,0 +1,1736 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Gift Vocabulary</title>
+<style>
+:root{
+  --pink:#f6a9bd;--pink2:#fff0f4;--rose:#d96d8d;
+  --cream:#fffaf2;--brown:#70564e;--muted:#9b8981;
+  --green:#a8c9a2;--yellow:#f6d88b;--line:#f0e2dc;
+  --shadow:0 8px 24px rgba(112,86,78,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:"Pretendard","Noto Sans KR",Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.app{max-width:1100px;margin:auto;padding:22px 18px 60px}
+header{background:linear-gradient(120deg,#ffe4eb,#fff0d9);border-radius:25px;padding:25px 28px;margin-bottom:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header:after{content:"🎁";position:absolute;right:30px;top:20px;font-size:68px;opacity:.8}
+header h1{margin:0 0 7px;font-size:27px}
+header p{margin:0;color:#92776e}
+.top-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{background:#ffffffc9;border-radius:14px;padding:10px 15px;min-width:115px;font-size:13px}
+.stat strong{display:block;font-size:21px;color:var(--rose);margin-top:3px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{padding:12px 17px;border-radius:13px;background:white;color:var(--brown);font-weight:700;border:1px solid var(--line)}
+.tab.active{background:var(--rose);color:white;border-color:var(--rose)}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:17px}
+.panel h2{margin:0 0 15px;font-size:21px}
+.panel h3{margin:0 0 10px;font-size:16px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.hidden{display:none!important}
+.btn{border-radius:12px;padding:11px 16px;font-weight:700;background:var(--pink2);color:var(--rose);border:1px solid #f6d5df}
+.btn.primary{background:var(--rose);color:white;border-color:var(--rose)}
+.btn.green{background:#e8f4e5;color:#527c4b;border-color:#d5e8d0}
+.btn.yellow{background:#fff4d8;color:#94712c;border-color:#f4e4b8}
+.btn.gray{background:#f5f1ef;color:#776a65;border-color:#eee6e2}
+.btn.danger{background:#fff0ee;color:#c66b61;border-color:#f5d7d2}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.gift-box{display:flex;align-items:center;gap:15px;background:linear-gradient(110deg,#fff2d7,#fff0f4);padding:16px;border-radius:17px;margin:12px 0}
+.gift-icon{font-size:39px}
+.gift-box strong{font-size:23px;color:var(--rose)}
+.progress{height:9px;background:#f6ece8;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:var(--rose);border-radius:20px;width:0;transition:width .2s}
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.word-card{border:1px solid var(--line);border-radius:16px;padding:15px;background:#fffdfb;position:relative}
+.word-card .word{font-size:20px;font-weight:800;color:#815c5e}
+.word-card .meaning{margin:6px 0 10px}
+.word-card .example{font-size:13px;line-height:1.5;margin-top:8px}
+.word-card .example-ko{font-size:12px;color:var(--muted)}
+.word-card .star{position:absolute;right:12px;top:10px;background:none;font-size:21px;color:#e8bd54}
+.word-card .mini-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.word-card .mini-actions button{font-size:12px;padding:7px 9px}
+.flash-wrap{text-align:center;max-width:620px;margin:15px auto}
+.flashcard{min-height:240px;border-radius:23px;background:linear-gradient(140deg,#fff0f4,#fff8e9);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:30px;cursor:pointer;border:1px solid #f6dce3}
+.flash-word{font-size:36px;font-weight:800;color:#a95e75}
+.flash-meaning{font-size:22px;margin-top:17px}
+.flash-hint{font-size:12px;color:var(--muted);margin-top:20px}
+.quiz-area{max-width:720px;margin:0 auto}
+.question-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.question{font-size:23px;font-weight:800;text-align:center;line-height:1.5;margin:25px 0 20px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{background:#fffaf7;border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;color:var(--brown);font-weight:600}
+.choice:hover{border-color:var(--rose);background:#fff3f6}
+.choice.correct{background:#e9f5e6;border-color:#9dc896}
+.choice.wrong{background:#fff0ee;border-color:#e9a59b}
+.answer-input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;color:var(--brown)}
+.feedback{margin-top:14px;padding:13px;border-radius:12px;background:#fff5e5;font-size:14px;line-height:1.6}
+.timer{font-size:21px;font-weight:800;color:var(--rose)}
+.timer-bar{height:8px;background:#f4ece7;border-radius:10px;margin-top:7px;overflow:hidden}
+.timer-bar div{height:100%;background:#e9a0ad;width:100%;transition:width .2s linear}
+.match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match-column{display:grid;gap:9px}
+.match-item{min-height:64px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffaf7;font-weight:700;color:var(--brown)}
+.match-item.selected{background:#fff0f4;border:2px solid var(--rose)}
+.match-item.matched{background:#e8f4e5;border-color:#a8c9a2;opacity:.7}
+.match-item:disabled{cursor:default}
+.report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.report-stat{background:#fff8f5;border-radius:15px;padding:15px}
+.report-stat strong{font-size:25px;color:var(--rose);display:block;margin-top:5px}
+.chart-box{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:15px}
+canvas{width:100%;height:230px;display:block}
+.bar-list{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 3fr 35px;gap:9px;align-items:center;font-size:13px}
+.bar-track{height:12px;background:#f5eeea;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;background:#e99aaf;border-radius:20px}
+.status-pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;background:#f5efeb}
+.status-pill.done{background:#e9f5e6;color:#5b8654}
+.status-pill.todo{background:#fff1d9;color:#9b7737}
+.section-title{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+select{padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--brown)}
+.small{font-size:12px}
+.option-list{display:grid;gap:9px;margin:13px 0}
+.option-list label{display:flex;align-items:center;gap:8px;background:#fffaf7;border:1px solid var(--line);border-radius:11px;padding:11px}
+.setting-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.resume-card{background:linear-gradient(110deg,#fff0f4,#fff8e9);border:1px solid #f4dce2;border-radius:17px;padding:17px;margin-top:14px}
+.resume-card strong{color:var(--rose)}
+.review-quiz-card{max-width:720px;margin:0 auto;text-align:center}
+.review-meaning{font-size:25px;font-weight:800;color:#a95e75;margin:28px 0}
+.review-answer{font-size:17px}
+.review-result{font-size:15px;font-weight:700;margin-top:12px}
+footer{text-align:center;color:#b29f97;font-size:12px;margin-top:30px}
+@media(max-width:600px){
+  .app{padding:12px}header{padding:20px}header h1{font-size:22px}
+  header:after{font-size:45px;right:15px}.panel{padding:16px}
+  .choices{grid-template-columns:1fr}.question{font-size:20px}
+  .flash-word{font-size:29px}.match-item{font-size:13px;padding:9px}
+}
+@media print{
+  body{background:white}
+  .tabs,.btn,.no-print,header:after{display:none!important}
+  .panel{box-shadow:none;break-inside:avoid}
+}
+</style>
+<style>
+:root{--accent:#a94d6e;--tint:#fff0f4;--line:#f0d9e3;--main:var(--accent);--rose:var(--accent);--blue:var(--accent);--soft:var(--tint);--pink2:var(--tint)}
+html,body{font:16px/1.6 "Pretendard","Noto Sans KR",Arial,sans-serif;color:#433b39}
+body{background:#fffaf2}
+header,.wrap>h1{background:linear-gradient(115deg,var(--tint),#fff9ee);color:#433b39;border:1px solid var(--line);border-radius:24px}
+header h1,.wrap>h1{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.25;color:var(--accent)}
+.card,.panel,.review,article#app{border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px #70564e17}
+button,input,select,textarea{font-family:inherit}
+button,.btn,.tab,.top-tab{border-radius:13px}
+button.primary,.tab.active,.top-tab.active,#count{background:var(--accent);border-color:var(--accent);color:#fff}
+button.secondary,.mic,.btn:not(.primary):not(.green):not(.yellow):not(.danger):not(.gray),.opt.sel{background:var(--tint);color:var(--accent);border-color:var(--line)}
+summary{color:var(--accent);font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>🎂 Birthday Gift Vocabulary</h1>
+  <p>단어를 배우고 문제를 풀며 생일 선물을 모아 보세요!</p>
+  <div class="top-stats">
+    <div class="stat">모은 선물<strong id="giftCount">0 🎁</strong></div>
+    <div class="stat">학습한 단어<strong id="learnedCount">0 / 14</strong></div>
+    <div class="stat">누적 정답률<strong id="accuracyTop">0%</strong></div>
+  </div>
+</header>
+
+<div class="tabs no-print">
+  <button class="tab active" data-tab="home">🏠 홈</button>
+  <button class="tab" data-tab="learn">📖 학습하기</button>
+  <button class="tab" data-tab="practice">✏️ 연습하기</button>
+  <button class="tab" data-tab="real">🏆 실전하기</button>
+  <button class="tab" data-tab="review">🔁 오답 복습</button>
+  <button class="tab" data-tab="report">📊 내 레포트</button>
+</div>
+
+<main>
+<section id="home" class="tab-page">
+  <div class="panel">
+    <h2>🎁 나의 생일 선물 상자</h2>
+    <div class="gift-box">
+      <div class="gift-icon">🎁</div>
+      <div>
+        <div>지금까지 모은 선물</div>
+        <strong id="homeGiftCount">0개</strong>
+        <div class="muted">공부하고 정답을 맞히면 선물이 쌓여요!</div>
+      </div>
+    </div>
+    <div class="muted">선물 획득 규칙</div>
+    <p class="small">📚 새로운 단어 학습 +1개 · 정답 +1개 · 힌트 사용 -1개</p>
+    <div class="progress"><div id="wordProgress"></div></div>
+    <div class="muted" id="wordProgressText">아직 학습을 시작하지 않았어요.</div>
+  </div>
+
+  <div class="panel">
+    <h2>⏯️ 최근 학습 이어하기</h2>
+    <div class="resume-card">
+      <div id="resumeDescription" class="muted">아직 이어서 학습할 기록이 없어요. 원하는 학습을 시작해 보세요!</div>
+      <div class="btn-row">
+        <button class="btn primary" id="resumeButton" onclick="resumeLearning()" disabled>최근 학습 이어하기 →</button>
+        <button class="btn gray" id="clearResumeButton" onclick="clearResume()" disabled>기록 지우기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>오늘의 학습 현황</h2>
+    <div class="report-grid">
+      <div class="report-stat">학습 시간<strong id="homeTime">0분</strong></div>
+      <div class="report-stat">문제 풀이<strong id="homeQuestions">0회</strong></div>
+      <div class="report-stat">정답률<strong id="homeAccuracy">0%</strong></div>
+      <div class="report-stat">복습 완료<strong id="homeReviewed">0개</strong></div>
+    </div>
+    <div class="report-stat" style="margin-top:12px">
+      한영 매칭 최고 기록<strong id="homeMatchBest">아직 기록 없음</strong>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>🎀 학습 시작하기</h2>
+    <p class="muted">단어를 먼저 익힌 뒤 연습 문제와 실전 모드에 도전해 보세요.</p>
+    <div class="btn-row">
+      <button class="btn primary" onclick="goTab('learn')">단어 학습하기</button>
+      <button class="btn" onclick="goTab('practice')">연습 문제 풀기</button>
+      <button class="btn yellow" onclick="goTab('real')">실전 모드 도전</button>
+    </div>
+  </div>
+</section>
+
+<section id="learn" class="tab-page hidden">
+  <div class="panel">
+    <div class="section-title">
+      <h2>📖 단어 학습</h2>
+      <span class="status-pill" id="flashProgress">1 / 14</span>
+    </div>
+    <p class="muted">카드를 눌러 뜻을 확인하고, 알고 있는 단어인지 체크해 보세요.</p>
+    <div class="flash-wrap">
+      <div class="flashcard" id="flashcard" onclick="flipFlash()">
+        <div class="flash-word" id="flashWord">secret</div>
+        <div class="flash-meaning hidden" id="flashMeaning">비밀의</div>
+        <div class="flash-hint" id="flashHint">카드를 눌러 뜻 확인하기</div>
+      </div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn green" onclick="markKnown()">알아요 ✓</button>
+        <button class="btn danger" onclick="markUnknown()">다시 볼래요 ↻</button>
+        <button class="btn" onclick="toggleFlashStar()" id="flashStar">☆ 별표</button>
+      </div>
+      <div class="muted" style="margin-top:10px">두 버튼 중 무엇을 눌러도 자동으로 다음 단어로 이동해요.</div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn" onclick="showAllWords()">전체 단어 보기</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel hidden" id="allWordsPanel">
+    <div class="section-title">
+      <h2>📚 전체 단어 보기</h2>
+      <select id="wordFilter" onchange="renderWords()">
+        <option value="all">전체 단어</option>
+        <option value="star">⭐ 별표 단어</option>
+        <option value="unknown">다시 볼 단어</option>
+        <option value="unlearned">아직 학습하지 않은 단어</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label>발음</label>
+      <select id="accentSelect" onchange="speechAccent=this.value">
+        <option value="en-US">미국식 영어</option>
+        <option value="en-GB">영국식 영어</option>
+      </select>
+      <label>속도</label>
+      <select id="speedSelect" onchange="speechRate=Number(this.value)">
+        <option value="0.75">느리게</option>
+        <option value="1" selected>보통</option>
+        <option value="1.2">빠르게</option>
+      </select>
+    </div>
+    <p class="muted">예문 발음을 듣고 직접 따라 말해 보세요.</p>
+    <div class="word-grid" id="wordGrid"></div>
+  </div>
+</section>
+
+<section id="practice" class="tab-page hidden">
+  <div class="panel" id="practiceSetup">
+    <h2>✏️ 연습하기</h2>
+    <p class="muted">원하는 문제 유형을 선택하세요. 연습하기에서는 한국어와 영어 단어를 객관식 또는 주관식으로 연습할 수 있어요.</p>
+    <h3>문제 유형 선택</h3>
+    <div class="option-list" id="practiceTypeChoices">
+      <label><input type="checkbox" value="enko" checked> 영어 → 한국어 객관식</label>
+      <label><input type="checkbox" value="enkoWrite" checked> 영어 → 한국어 주관식</label>
+      <label><input type="checkbox" value="koen" checked> 한국어 → 영어 객관식</label>
+      <label><input type="checkbox" value="koenWrite" checked> 한국어 → 영어 주관식</label>
+    </div>
+    <label>문제 수</label>
+    <select id="practiceCount">
+      <option value="5">5문제</option><option value="10" selected>10문제</option>
+      <option value="14">전체 14문제</option>
+    </select>
+    <div class="btn-row"><button class="btn primary" onclick="startPractice()">연습 시작하기</button></div>
+  </div>
+  <div class="panel hidden" id="practicePlay">
+    <div class="quiz-area">
+      <div class="question-meta"><span id="practiceMeta">1 / 10</span><span id="practiceScore">정답 0개</span></div>
+      <div class="progress"><div id="practiceProgress"></div></div>
+      <div class="question" id="practiceQuestion"></div>
+      <div id="practiceAnswerArea"></div>
+      <div id="practiceFeedback"></div>
+      <div class="btn-row">
+        <button class="btn gray" onclick="quitMode('practice')">그만하기</button>
+        <button class="btn primary hidden" id="practiceNext" onclick="nextQuestion('practice')">다음 문제 →</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel hidden" id="practiceResult"></div>
+</section>
+
+<section id="real" class="tab-page hidden">
+  <div class="panel" id="realSetup">
+    <h2>🏆 실전 모드</h2>
+    <p class="muted">문제당 15초가 주어집니다. 첫 번째 오답 뒤에는 한 번 더 도전할 수 있어요.</p>
+    <label>문제 유형 선택</label>
+    <div id="typeChoices" class="option-list">
+      <label><input type="checkbox" value="enko" checked> 영어 단어 → 한국어 뜻 객관식</label>
+      <label><input type="checkbox" value="koen" checked> 한국어 뜻 → 영어 단어 객관식</label>
+      <label><input type="checkbox" value="spell" checked> 영어 단어 직접 쓰기</label>
+      <label><input type="checkbox" value="meaning" checked> 한국어 뜻 직접 쓰기</label>
+      <label><input type="checkbox" value="context" checked> 문맥 속 빈칸 채우기</label>
+      <label><input type="checkbox" value="sentence" checked> 문장 의미 파악</label>
+      <label><input type="checkbox" value="situation" checked> 상황에 맞는 단어 찾기</label>
+    </div>
+    <div style="margin-top:15px">
+      <label>문제 수</label>
+      <select id="realCount">
+        <option value="5">5문제</option><option value="10" selected>10문제</option>
+        <option value="14">14문제</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="startReal()">실전 시작하기</button>
+      <button class="btn yellow" onclick="startMatch()">🧩 한영 매칭 게임</button>
+    </div>
+  </div>
+  <div class="panel hidden" id="realPlay">
+    <div class="quiz-area">
+      <div class="question-meta"><span id="realMeta">1 / 10</span><span class="timer" id="realTimer">15초</span></div>
+      <div class="timer-bar"><div id="timerBar"></div></div>
+      <div class="question" id="realQuestion"></div>
+      <div id="realAnswerArea"></div>
+      <div id="realFeedback"></div>
+      <div class="btn-row">
+        <button class="btn gray" onclick="quitMode('real')">그만하기</button>
+        <button class="btn primary hidden" id="realNext" onclick="nextQuestion('real')">다음 문제 →</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel hidden" id="realResult"></div>
+  <div class="panel hidden" id="matchPlay">
+    <div class="section-title">
+      <h2>🧩 한영 단어 매칭</h2>
+      <span class="timer" id="matchTimer">00:00</span>
+    </div>
+    <p class="muted">영어 단어와 알맞은 한국어 뜻을 차례로 선택하세요. 제한 시간 없이 완료 시간을 측정하고 최고 기록을 갱신해 보세요!</p>
+    <div class="report-grid" style="margin:12px 0">
+      <div class="report-stat">현재 기록<strong id="matchCurrentTime">00:00</strong></div>
+      <div class="report-stat">이전 최고 기록<strong id="matchPreviousBest">기록 없음</strong></div>
+    </div>
+    <div class="progress"><div id="matchProgress"></div></div>
+    <div class="match-board">
+      <div class="match-column" id="matchEnglish"></div>
+      <div class="match-column" id="matchKorean"></div>
+    </div>
+    <div id="matchFeedback" class="feedback">영어 단어를 먼저 선택하세요.</div>
+    <div class="btn-row"><button class="btn gray" onclick="quitMatch()">그만하기</button></div>
+  </div>
+</section>
+
+<section id="review" class="tab-page hidden">
+  <div class="panel">
+    <h2>🔁 오답 복습</h2>
+    <p class="muted">오답으로 기록된 단어를 한국어 뜻을 보고 영어로 직접 입력하며 복습해 보세요. 정답을 맞히면 해당 단어는 오답 복습 목록에서 제외돼요.</p>
+    <div class="report-grid">
+      <div class="report-stat">복습한 단어<strong id="reviewedWords">0개</strong></div>
+      <div class="report-stat">미복습 단어<strong id="notReviewedWords">14개</strong></div>
+      <div class="report-stat">오답 기록 단어<strong id="wrongWords">0개</strong></div>
+    </div>
+    <div class="progress"><div id="reviewProgress"></div></div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="startReview('unreviewed')">미복습 단어 보기</button>
+      <button class="btn" onclick="startReview('reviewed')">복습한 단어 보기</button>
+      <button class="btn danger" onclick="startReview('wrong')">오답 단어 복습하기 ✏️</button>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="wrongReviewPlay">
+    <div class="review-quiz-card">
+      <div class="section-title">
+        <h2>✏️ 오답 주관식 복습</h2>
+        <span class="status-pill" id="wrongReviewProgress">1 / 1</span>
+      </div>
+      <div class="progress"><div id="wrongReviewBar"></div></div>
+      <p class="muted">아래 한국어 뜻에 알맞은 영어 단어를 입력하세요.</p>
+      <div class="review-meaning" id="wrongReviewMeaning"></div>
+      <input class="answer-input review-answer" id="wrongReviewInput" type="text" placeholder="영어 단어를 입력하세요" autocomplete="off">
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn primary" id="wrongReviewCheck" onclick="checkWrongReviewAnswer()">정답 확인</button>
+        <button class="btn gray" onclick="quitWrongReview()">그만하기</button>
+      </div>
+      <div id="wrongReviewFeedback"></div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn primary hidden" id="wrongReviewNext" onclick="nextWrongReview()">다음 단어 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="wrongReviewResult"></div>
+
+  <div class="panel">
+    <div class="section-title"><h2>복습 현황</h2>
+      <select id="reviewFilter" onchange="renderReview()">
+        <option value="all">전체 단어</option>
+        <option value="reviewed">복습한 단어</option>
+        <option value="unreviewed">미복습 단어</option>
+        <option value="wrong">오답 기록 단어</option>
+      </select>
+    </div>
+    <div class="word-grid" id="reviewGrid"></div>
+  </div>
+</section>
+
+<section id="report" class="tab-page hidden">
+  <div class="panel">
+    <div class="section-title">
+      <h2>📊 나의 학습 레포트</h2>
+      <button class="btn primary no-print" onclick="downloadPDF()">📄 PDF 다운로드</button>
+    </div>
+    <p class="muted">PDF 버튼을 누른 뒤 인쇄 창에서 'PDF로 저장'을 선택하세요. 한글 통계와 그래프가 함께 저장됩니다.</p>
+    <div class="report-grid">
+      <div class="report-stat">총 학습 시간<strong id="rTime">0분</strong></div>
+      <div class="report-stat">최종 정답률<strong id="rAccuracy">0%</strong></div>
+      <div class="report-stat">첫 시도 정답률<strong id="rFirstAccuracy">0%</strong></div>
+      <div class="report-stat">문제 풀이 수<strong id="rQuestions">0회</strong></div>
+      <div class="report-stat">오답 제출 횟수<strong id="rWrong">0회</strong></div>
+      <div class="report-stat">획득한 선물<strong id="rGifts">0개</strong></div>
+      <div class="report-stat">복습 완료 단어<strong id="rReviewed">0 / 14</strong></div>
+      <div class="report-stat">매칭 최고 기록<strong id="rMatchBest">기록 없음</strong></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>⏱️ 날짜별 학습 시간</h2>
+    <div class="chart-box"><canvas id="timeChart" width="900" height="250"></canvas></div>
+  </div>
+  <div class="panel">
+    <h2>📈 학습 성과 그래프</h2>
+    <div class="chart-box"><canvas id="accuracyChart" width="900" height="250"></canvas></div>
+    <div class="muted">첫 시도 정답과 최종 정답 결과를 함께 확인할 수 있어요.</div>
+  </div>
+  <div class="panel">
+    <h2>⚠️ 많이 틀리는 문제 유형</h2>
+    <div id="typeReport" class="bar-list"></div>
+  </div>
+  <div class="panel">
+    <h2>📌 자주 틀리는 단어</h2>
+    <div id="wordReport" class="bar-list"></div>
+  </div>
+  <div class="panel">
+    <h2>🎀 복습 진행 현황</h2>
+    <div class="chart-box"><canvas id="reviewChart" width="900" height="220"></canvas></div>
+  </div>
+</section>
+</main>
+<footer>Birthday Gift Vocabulary · Learn words, collect birthday gifts! 🎂</footer>
+</div>
+
+<script>
+const WORDS=[
+{id:0,en:"secret",pos:"형",ko:"비밀의",accepted:["비밀의"],example:"They make a secret plan.",exampleKo:"그들은 비밀 계획을 세운다.",syn:["hidden","private"],ant:["public","known"]},
+{id:1,en:"early",pos:"부",ko:"일찍, 미리",accepted:["일찍","미리"],example:"Don’t say it early!",exampleKo:"그것을 미리 말하지 마!",syn:["ahead of time","beforehand"],ant:["late"]},
+{id:2,en:"luck",pos:"명",ko:"운",accepted:["운"],example:"It brings bad luck.",exampleKo:"그것은 불운을 가져온다.",syn:["fortune","chance"],ant:["misfortune"]},
+{id:3,en:"surprise",pos:"명",ko:"놀라운 일, 깜짝 선물",accepted:["놀라운 일","깜짝 선물","깜짝 놀랄 일"],example:"Hajun gets a surprise.",exampleKo:"하준은 깜짝 선물을 받는다.",syn:["unexpected gift","shock"],ant:["expectation"]},
+{id:4,en:"seaweed",pos:"명",ko:"미역, 해초",accepted:["미역","해초"],example:"We eat seaweed soup on our birthday.",exampleKo:"우리는 생일에 미역국을 먹는다.",syn:["marine algae"],ant:[]},
+{id:5,en:"remind",pos:"동",ko:"생각나게 하다, 떠올리게 하다",accepted:["생각나게 하다","떠올리게 하다"],example:"It reminds us of our moms.",exampleKo:"그것은 우리에게 엄마를 떠올리게 한다.",syn:["make someone remember"],ant:["make someone forget"]},
+{id:6,en:"life",pos:"명",ko:"삶, 수명",accepted:["삶","수명"],example:"Long noodles mean a long life.",exampleKo:"긴 국수는 긴 수명을 의미한다.",syn:["existence","lifetime"],ant:["death"]},
+{id:7,en:"cut",pos:"동",ko:"자르다, 끊다",accepted:["자르다","끊다"],example:"Don’t cut the noodles!",exampleKo:"국수를 자르지 마!",syn:["slice","chop"],ant:["join","connect"]},
+{id:8,en:"hang",pos:"동",ko:"매달다, 걸다",accepted:["매달다","걸다"],example:"Diego hangs a piñata.",exampleKo:"디에고는 피냐타를 매단다.",syn:["suspend","put up"],ant:["take down"]},
+{id:9,en:"hit",pos:"동",ko:"치다, 때리다",accepted:["치다","때리다"],example:"We hit a piñata at parties.",exampleKo:"우리는 파티에서 피냐타를 친다.",syn:["strike","beat"],ant:[]},
+{id:10,en:"pull",pos:"동",ko:"당기다",accepted:["당기다"],example:"Lucas pulls Hajun’s ear.",exampleKo:"루카스는 하준의 귀를 당긴다.",syn:["tug","draw"],ant:["push"]},
+{id:11,en:"wish",pos:"명",ko:"소원",accepted:["소원","바람"],example:"Make a wish!",exampleKo:"소원을 빌어!",syn:["hope","desire"],ant:[]},
+{id:12,en:"blow out",pos:"숙어",ko:"(불어서) 끄다",accepted:["불어서 끄다","불어 끄다","끄다"],example:"He blows out the candles.",exampleKo:"그는 촛불을 불어서 끈다.",syn:["extinguish by blowing"],ant:["light"]},
+{id:13,en:"tradition",pos:"명",ko:"전통, 풍습",accepted:["전통","풍습"],example:"I have birthday traditions from five countries.",exampleKo:"나는 다섯 나라의 생일 전통을 가지고 있다.",syn:["custom","practice"],ant:[]}
+];
+
+const TYPE_NAMES={
+ enko:"영어 → 한국어 객관식",enkoWrite:"영어 → 한국어 주관식",
+ koen:"한국어 → 영어 객관식",koenWrite:"한국어 → 영어 주관식",
+ spell:"영어 단어 직접 쓰기",meaning:"한국어 뜻 직접 쓰기",
+ context:"문맥 속 빈칸 채우기",sentence:"문장 의미 파악",
+ situation:"상황에 맞는 단어 찾기",match:"한영 단어 매칭"
+};
+const profile=window.frameElement?.dataset.profile;
+const KEY="birthdayGiftVocab_v3"+(profile?":"+profile:"");
+
+function freshData(){
+ return {
+  gifts:0,learned:[],known:[],unknown:[],stars:[],reviewed:[],
+  words:{},types:{},daily:{},totalQuestions:0,finalCorrect:0,
+  firstCorrect:0,wrongSubmissions:0,hints:0,startedAt:Date.now(),
+  sessions:[],lastStudyDate:"",matchBest:null,matchGames:0,
+  resume:null
+ };
+}
+
+let data;
+try{
+ data=JSON.parse(localStorage.getItem(KEY))||freshData();
+ const defaults=freshData();
+ Object.keys(defaults).forEach(k=>{if(data[k]===undefined)data[k]=defaults[k]});
+}catch(e){data=freshData()}
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(data))}
+ catch(e){console.warn("저장 공간을 사용할 수 없습니다.",e)}
+ updateStats();
+ renderResumeInfo();
+}
+function today(){return new Date().toISOString().slice(0,10)}
+function wordStats(id){
+ if(!data.words[id])data.words[id]={wrong:0,correct:0,reviewed:false,firstWrong:0,wrongReviewCleared:false};
+ const ws=data.words[id];
+ if(ws.wrong===undefined)ws.wrong=0;
+ if(ws.correct===undefined)ws.correct=0;
+ if(ws.reviewed===undefined)ws.reviewed=false;
+ if(ws.firstWrong===undefined)ws.firstWrong=0;
+ if(ws.wrongReviewCleared===undefined)ws.wrongReviewCleared=false;
+ return ws;
+}
+function normalize(s){
+ return String(s||"").toLowerCase().trim()
+ .replace(/[’']/g,"'")
+ .replace(/[.,!?;:]/g,"")
+ .replace(/\s+/g," ");
+}
+function normalizeLoose(s){return normalize(s).replace(/\s/g,"")}
+function addGift(n,reason){
+ data.gifts=Math.max(0,data.gifts+n);
+ save();
+ if(n>0)toast("🎁 선물 +"+n+"개! "+(reason||""));
+ else if(n<0)toast("힌트 사용으로 선물 1개가 차감됐어요.");
+}
+function toast(msg){
+ const el=document.createElement("div");el.textContent=msg;
+ Object.assign(el.style,{position:"fixed",bottom:"20px",left:"50%",transform:"translateX(-50%)",background:"#70564e",color:"white",padding:"12px 18px",borderRadius:"14px",zIndex:9999,boxShadow:"0 5px 20px #0002",fontSize:"14px",maxWidth:"90%",textAlign:"center"});
+ document.body.appendChild(el);setTimeout(()=>el.remove(),1900);
+}
+function formatTime(s){
+ s=Math.max(0,Math.floor(Number(s)||0));
+ const m=Math.floor(s/60),sec=s%60;
+ return m?`${m}분 ${sec}초`:`${sec}초`;
+}
+function formatClock(s){
+ s=Math.max(0,Math.floor(Number(s)||0));
+ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+function totalTime(){return Object.values(data.daily).reduce((a,b)=>a+(Number(b)||0),0)}
+
+/* 최근 학습 이어하기 */
+function saveResume(kind){
+ const resume={
+  kind:kind,
+  tab:kind==="flash"?"learn":kind==="practice"?"practice":kind==="wrongReview"?"review":"real",
+  flashIndex:flashIndex,
+  updatedAt:Date.now()
+ };
+
+ if(kind==="practice"||kind==="real"){
+  const s=sessions[kind];
+  if(s){
+   resume.session=JSON.parse(JSON.stringify(s));
+   resume.session.qs.forEach(q=>{
+    if(q.w&&q.w.id!==undefined)q.wordId=q.w.id;
+    delete q.w;
+   });
+  }
+ }
+ if(kind==="wrongReview"&&wrongReviewSession){
+  resume.reviewSession=JSON.parse(JSON.stringify(wrongReviewSession));
+ }
+ if(kind==="match"&&matchState&&!matchState.done){
+  resume.match=true;
+ }
+ data.resume=resume;
+ save();
+}
+
+function clearResume(){
+ data.resume=null;
+ save();
+ toast("최근 학습 기록을 지웠어요.");
+}
+
+function renderResumeInfo(){
+ const desc=document.getElementById("resumeDescription");
+ const button=document.getElementById("resumeButton");
+ const clear=document.getElementById("clearResumeButton");
+ if(!desc||!button||!clear)return;
+
+ const r=data.resume;
+ if(!r){
+  desc.textContent="아직 이어서 학습할 기록이 없어요. 원하는 학습을 시작해 보세요!";
+  button.disabled=true;clear.disabled=true;
+  return;
+ }
+
+ button.disabled=false;clear.disabled=false;
+
+ if(r.kind==="flash"){
+  const index=Math.min(Math.max(0,Number(r.flashIndex)||0),WORDS.length-1);
+  desc.innerHTML=`📖 <strong>단어 학습</strong><br>${index+1}번째 단어 <b>${WORDS[index].en}</b>부터 이어서 학습할 수 있어요.`;
+ }else if(r.kind==="practice"||r.kind==="real"){
+  const s=r.session;
+  if(s&&s.qs&&s.qs.length){
+   const total=s.qs.length;
+   const completed=s.qs.filter(q=>q.finalized).length;
+   const current=Math.min(Number(s.index)||0,total-1);
+   desc.innerHTML=`${r.kind==="practice"?"✏️":"🏆"} <strong>${r.kind==="practice"?"연습하기":"실전 모드"}</strong><br>${completed} / ${total}문제 완료 · ${Math.min(current+1,total)}번째 문제부터 이어서 진행해요.`;
+  }else{
+   desc.textContent="저장된 문제 학습 기록을 찾을 수 없어요.";
+   button.disabled=true;
+  }
+ }else if(r.kind==="wrongReview"){
+  const s=r.reviewSession;
+  if(s&&s.ids&&s.ids.length){
+   desc.innerHTML=`🔁 <strong>오답 주관식 복습</strong><br>${Math.min(s.index+1,s.ids.length)} / ${s.ids.length}번째 단어부터 이어서 복습해요.`;
+  }else{
+   desc.textContent="저장된 오답 복습 기록을 찾을 수 없어요.";
+   button.disabled=true;
+  }
+ }else if(r.kind==="match"){
+  desc.innerHTML="🧩 <strong>한영 매칭 게임</strong><br>이전 게임의 선택 상태는 저장되지 않아요. 새 게임으로 다시 시작할 수 있어요.";
+ }else{
+  desc.textContent="최근 학습 기록이 있어요. 이어서 학습할 수 있어요.";
+ }
+}
+
+function resumeLearning(){
+ const r=data.resume;
+ if(!r)return;
+
+ if(r.kind==="flash"){
+  flashIndex=Math.min(Math.max(0,Number(r.flashIndex)||0),WORDS.length-1);
+  goTab("learn");
+  showFlash();
+  toast("마지막으로 학습한 단어부터 시작해요!");
+  return;
+ }
+
+ if(r.kind==="practice"||r.kind==="real"){
+  const saved=r.session;
+  if(!saved||!Array.isArray(saved.qs)||!saved.qs.length){
+   toast("이어갈 학습 기록을 찾을 수 없어요.");
+   clearResume();
+   return;
+  }
+
+  saved.qs.forEach(q=>{
+   const id=q.wordId!==undefined?q.wordId:(q.w&&q.w.id);
+   q.w=WORDS.find(w=>w.id===id)||WORDS[0];
+   delete q.wordId;
+  });
+
+  sessions[r.kind]=saved;
+  const mode=r.kind;
+  clearInterval(timerHandle);
+
+  if(mode==="practice"){
+   document.getElementById("practiceSetup").classList.add("hidden");
+   document.getElementById("practiceResult").classList.add("hidden");
+   document.getElementById("practicePlay").classList.remove("hidden");
+  }else{
+   document.getElementById("realSetup").classList.add("hidden");
+   document.getElementById("realResult").classList.add("hidden");
+   document.getElementById("matchPlay").classList.add("hidden");
+   document.getElementById("realPlay").classList.remove("hidden");
+  }
+
+  goTab(mode);
+  renderQuestion(mode);
+  toast("저장된 문제부터 이어서 시작해요!");
+
+  if(mode==="real"){
+   const q=sessions.real.qs[sessions.real.index];
+   if(q&&!q.finalized&&q.attempts>0){
+    toast("실전 문제의 제한 시간이 새로 시작돼요.");
+   }
+  }
+  return;
+ }
+
+ if(r.kind==="wrongReview"){
+  if(!r.reviewSession||!Array.isArray(r.reviewSession.ids)){
+   toast("오답 복습 기록을 찾을 수 없어요.");
+   clearResume();
+   return;
+  }
+  wrongReviewSession=JSON.parse(JSON.stringify(r.reviewSession));
+  document.getElementById("wrongReviewPlay").classList.remove("hidden");
+  document.getElementById("wrongReviewResult").classList.add("hidden");
+  goTab("review");
+  renderWrongReviewQuestion();
+  toast("저장된 오답 복습부터 이어서 시작해요!");
+  return;
+ }
+
+ if(r.kind==="match"){
+  goTab("real");
+  startMatch();
+  toast("매칭 게임은 새 게임으로 다시 시작해요!");
+  return;
+ }
+
+ goTab(r.tab||"home");
+}
+
+function updateStats(){
+ const acc=data.totalQuestions?Math.round(data.finalCorrect/data.totalQuestions*100):0;
+ document.getElementById("giftCount").textContent=data.gifts+" 🎁";
+ document.getElementById("homeGiftCount").textContent=data.gifts+"개";
+ document.getElementById("learnedCount").textContent=data.learned.length+" / "+WORDS.length;
+ document.getElementById("accuracyTop").textContent=acc+"%";
+ document.getElementById("wordProgress").style.width=data.learned.length/WORDS.length*100+"%";
+ document.getElementById("wordProgressText").textContent=`${data.learned.length}개 단어 학습 완료 / ${WORDS.length}개`;
+ document.getElementById("homeTime").textContent=formatTime(totalTime());
+ document.getElementById("homeQuestions").textContent=data.totalQuestions+"회";
+ document.getElementById("homeAccuracy").textContent=acc+"%";
+ document.getElementById("homeReviewed").textContent=data.reviewed.length+"개";
+ document.getElementById("homeMatchBest").textContent=data.matchBest==null?"아직 기록 없음":formatClock(data.matchBest);
+}
+
+let activeTab="home";
+function goTab(tab){
+ activeTab=tab;
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ document.querySelectorAll(".tab-page").forEach(p=>p.classList.toggle("hidden",p.id!==tab));
+
+ if(tab==="learn"){
+  showFlash();
+  if(!data.resume||data.resume.kind!=="flash")saveResume("flash");
+ }
+ if(tab==="practice"){
+  if(sessions.practice)saveResume("practice");
+ }
+ if(tab==="real"){
+  if(sessions.real)saveResume("real");
+  else if(matchState&&!matchState.done)saveResume("match");
+ }
+ if(tab==="review")renderReview();
+ if(tab==="report")renderReport();
+ renderResumeInfo();
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+
+/* 학습 시간 */
+let timeStart=Date.now();
+let lessonActive=true;
+function saveTime(){
+ if(!lessonActive)return;
+ const now=Date.now(),elapsed=Math.floor((now-timeStart)/1000);
+ if(elapsed>0){
+  const d=today();data.daily[d]=(data.daily[d]||0)+Math.min(elapsed,60);
+  timeStart=now;save();
+ }
+}
+setInterval(saveTime,15000);
+window.addEventListener("lessonpause",()=>{
+ saveTime();lessonActive=false;window.speechSynthesis?.cancel();wordRecognition?.abort();
+});
+window.addEventListener("lessonresume",()=>{
+ if(!lessonActive){timeStart=Date.now();lessonActive=true}
+});
+document.addEventListener("visibilitychange",()=>{saveTime();timeStart=Date.now()});
+window.addEventListener("beforeunload",()=>{
+ saveTime();
+ if(activeTab==="learn")saveResume("flash");
+ if(activeTab==="practice"&&sessions.practice)saveResume("practice");
+ if(activeTab==="real"){
+  if(sessions.real)saveResume("real");
+  else if(matchState&&!matchState.done)saveResume("match");
+ }
+ if(activeTab==="review"&&wrongReviewSession&&!wrongReviewSession.done)saveResume("wrongReview");
+});
+
+/* 플래시카드 */
+let flashIndex=0,flashRevealed=false;
+function showFlash(){
+ const w=WORDS[flashIndex];if(!w)return;
+ document.getElementById("flashWord").textContent=w.en;
+ document.getElementById("flashMeaning").textContent=w.pos+" · "+w.ko;
+ document.getElementById("flashMeaning").classList.add("hidden");
+ document.getElementById("flashHint").textContent="카드를 눌러 뜻 확인하기";
+ document.getElementById("flashProgress").textContent=(flashIndex+1)+" / "+WORDS.length;
+ document.getElementById("flashStar").textContent=data.stars.includes(w.id)?"★ 별표됨":"☆ 별표";
+ flashRevealed=false;
+}
+function recordLearned(id){
+ if(!data.learned.includes(id)){
+  data.learned.push(id);
+  addGift(1,"새 단어 학습 보상");
+ }
+}
+function flipFlash(){
+ flashRevealed=!flashRevealed;
+ document.getElementById("flashMeaning").classList.toggle("hidden",!flashRevealed);
+ document.getElementById("flashHint").textContent=flashRevealed?"뜻을 확인했어요!":"카드를 눌러 뜻 확인하기";
+ if(flashRevealed)recordLearned(WORDS[flashIndex].id);
+ saveResume("flash");
+}
+function advanceFlash(){
+ flashIndex=(flashIndex+1)%WORDS.length;
+ showFlash();
+ saveResume("flash");
+}
+function markKnown(){
+ const id=WORDS[flashIndex].id;
+ if(!data.known.includes(id))data.known.push(id);
+ data.unknown=data.unknown.filter(x=>x!==id);
+ recordLearned(id);
+ save();
+ advanceFlash();
+}
+function markUnknown(){
+ const id=WORDS[flashIndex].id;
+ if(!data.unknown.includes(id))data.unknown.push(id);
+ data.known=data.known.filter(x=>x!==id);
+ recordLearned(id);
+ save();
+ advanceFlash();
+}
+function toggleFlashStar(){
+ const id=WORDS[flashIndex].id;
+ if(data.stars.includes(id))data.stars=data.stars.filter(x=>x!==id);
+ else data.stars.push(id);
+ save();showFlash();
+}
+function showAllWords(){
+ document.getElementById("allWordsPanel").classList.remove("hidden");
+ renderWords();
+ document.getElementById("allWordsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderWords(){
+ const filter=document.getElementById("wordFilter").value;
+ const arr=WORDS.filter(w=>{
+  if(filter==="star")return data.stars.includes(w.id);
+  if(filter==="unknown")return data.unknown.includes(w.id);
+  if(filter==="unlearned")return !data.learned.includes(w.id);
+  return true;
+ });
+ const grid=document.getElementById("wordGrid");grid.innerHTML="";
+ arr.forEach(w=>{
+  const card=document.createElement("div");card.className="word-card";
+  const star=document.createElement("button");star.className="star";star.textContent=data.stars.includes(w.id)?"★":"☆";
+  star.onclick=()=>toggleStar(w.id);card.appendChild(star);
+  const word=document.createElement("div");word.className="word";word.textContent=w.en;card.appendChild(word);
+  const meaning=document.createElement("div");meaning.className="meaning";meaning.textContent=w.pos+" · "+w.ko;card.appendChild(meaning);
+  const ex=document.createElement("div");ex.className="example";ex.innerHTML="<b>Example:</b> ";ex.append(document.createTextNode(w.example));card.appendChild(ex);
+  const exko=document.createElement("div");exko.className="example-ko";exko.textContent=w.exampleKo;card.appendChild(exko);
+  const actions=document.createElement("div");actions.className="mini-actions";
+  [["🔊 단어 듣기",()=>speak(w.en)],["🔊 예문 듣기",()=>speak(w.example)],["🎤 직접 말하기",()=>startSpeaking(w.id)]].forEach(([label,fn])=>{
+   const b=document.createElement("button");b.className="btn";b.textContent=label;b.onclick=fn;actions.appendChild(b);
+  });
+  card.appendChild(actions);
+  const result=document.createElement("div");result.className="muted small";result.id="speakResult"+w.id;card.appendChild(result);
+  grid.appendChild(card);
+ });
+ if(!arr.length)grid.innerHTML="<p class='muted'>해당하는 단어가 없어요.</p>";
+}
+
+/* 별표 */
+function toggleStar(id){
+ if(data.stars.includes(id))data.stars=data.stars.filter(x=>x!==id);
+ else data.stars.push(id);
+ save();renderWords();
+}
+
+/* 발음 */
+let speechRate=1,speechAccent="en-US";
+function speak(text){
+ if(!("speechSynthesis" in window)){toast("이 브라우저에서는 음성 재생을 지원하지 않아요.");return}
+ speechSynthesis.cancel();
+ const utter=new SpeechSynthesisUtterance(text);utter.lang=speechAccent;utter.rate=speechRate;
+ const voices=speechSynthesis.getVoices();
+ const voice=voices.find(v=>v.lang===speechAccent)||voices.find(v=>v.lang.startsWith("en"));
+ if(voice)utter.voice=voice;
+ speechSynthesis.speak(utter);
+}
+let wordRecognition=null;
+function startSpeaking(id){
+ const w=WORDS[id],result=document.getElementById("speakResult"+id);
+ if(!("SpeechRecognition" in window||"webkitSpeechRecognition" in window)){
+  result.textContent="이 브라우저는 음성 인식을 지원하지 않아요. Chrome에서 이용해 주세요.";return;
+ }
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ wordRecognition?.abort();
+ const recognition=new SR();wordRecognition=recognition;
+ recognition.onend=()=>{if(wordRecognition===recognition)wordRecognition=null};
+ recognition.lang=speechAccent;recognition.interimResults=false;recognition.maxAlternatives=3;
+ result.textContent="🎤 듣고 있어요. 단어를 말해 보세요!";
+ recognition.onresult=e=>{
+  const heard=e.results[0][0].transcript;
+  const ok=normalizeLoose(heard)===normalizeLoose(w.en);
+  result.textContent=ok?`🎉 좋아요! "${heard}"라고 발음했어요.`:`다시 연습해 보세요. 인식된 발음: ${heard}`;
+ };
+ recognition.onerror=e=>{result.textContent="음성 인식 오류: "+e.error+" (마이크 권한을 확인해 주세요.)"};
+ try{recognition.start()}catch(e){result.textContent="음성 인식을 시작할 수 없어요."}
+}
+
+/* 문제 만들기 */
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function unique(a){return [...new Set(a)]}
+function randomChoices(correct,all){
+ const others=shuffle(unique(all).filter(x=>x!==correct)).slice(0,4);
+ return shuffle([correct,...others]);
+}
+const situations={
+ secret:"친구들 몰래 준비하는 계획을 설명할 때",
+ early:"예정보다 앞서 또는 미리 행동할 때",
+ luck:"행운이나 불운을 말할 때",
+ surprise:"예상하지 못한 깜짝 선물을 말할 때",
+ seaweed:"한국 생일 음식인 미역국의 핵심 재료를 말할 때",
+ remind:"누군가 또는 무언가를 떠올리게 할 때",
+ life:"사람이 살아가는 삶이나 수명을 말할 때",
+ cut:"국수 등을 자르는 행동을 말할 때",
+ hang:"장식이나 피냐타를 매다는 행동을 말할 때",
+ hit:"피냐타를 치는 행동을 말할 때",
+ pull:"무언가를 잡아당기는 행동을 말할 때",
+ wish:"생일 케이크 앞에서 비는 소원을 말할 때",
+ "blow out":"촛불을 입으로 불어 끄는 행동을 말할 때",
+ tradition:"오래전부터 이어져 온 전통이나 풍습을 말할 때"
+};
+
+function makeQuestion(type,w){
+ const q={type,w,answer:w.en,attempts:0,finalized:false,hintShown:false};
+ if(type==="enko"){
+  q.prompt=`다음 영어 단어의 뜻은?<br><b>${w.en}</b>`;
+  q.answer=w.accepted[0];
+  const allMeanings=WORDS.flatMap(x=>x.accepted);
+  q.options=randomChoices(q.answer,allMeanings);
+ }else if(type==="enkoWrite"){
+  q.prompt=`다음 영어 단어의 한국어 뜻을 쓰세요.<br><b>${w.en}</b>`;
+ }else if(type==="koen"){
+  q.prompt=`다음 뜻에 알맞은 영어 단어는?<br><b>${w.ko}</b>`;
+  q.options=randomChoices(w.en,WORDS.map(x=>x.en));
+ }else if(type==="koenWrite"||type==="spell"){
+  q.prompt=`다음 뜻을 가진 영어 단어를 쓰세요.<br><b>${w.ko}</b>`;
+ }else if(type==="meaning"){
+  q.prompt=`다음 영어 단어의 한국어 뜻을 쓰세요.<br><b>${w.en}</b>`;
+ }else if(type==="context"){
+  const escaped=w.en.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const sentence=w.example.replace(new RegExp(escaped,"i"),"_______");
+  q.prompt=`빈칸에 들어갈 알맞은 단어를 고르세요.<br><b>${sentence}</b>`;
+  q.options=randomChoices(w.en,WORDS.map(x=>x.en));
+ }else if(type==="sentence"){
+  q.prompt=`다음 문장의 의미로 알맞은 것은?<br><b>${w.example}</b>`;
+  q.options=randomChoices(w.ko,WORDS.map(x=>x.ko));q.answer=w.ko;
+ }else if(type==="situation"){
+  q.prompt=`다음 상황에 알맞은 영어 단어는?<br><b>${situations[w.en]}</b>`;
+  q.options=randomChoices(w.en,WORDS.map(x=>x.en));
+ }
+ return q;
+}
+
+function acceptedAnswer(q,input){
+ const val=normalize(input);
+ if(["enko","enkoWrite","meaning","sentence"].includes(q.type)){
+  return q.w.accepted.some(x=>normalize(x)===val)||normalize(q.w.ko)===val;
+ }
+ const englishAnswers={
+  "blow out":["blow out","blows out"],
+  "hang":["hang","hangs"],
+  "remind":["remind","reminds"],
+  "pull":["pull","pulls"],
+  "tradition":["tradition","traditions"]
+ };
+ const allowed=englishAnswers[q.w.en]||[q.w.en];
+ return allowed.some(x=>normalizeLoose(x)===normalizeLoose(val));
+}
+
+function usefulHint(q){
+ const hints={
+  secret:"친구에게 미리 알리면 안 되는 '비밀'과 관련된 단어예요.",
+  early:"시간이 늦기 전에, 또는 정해진 시간보다 앞서 하는 행동이에요.",
+  luck:"좋은 운은 good ___, 나쁜 운은 bad ___라고 표현해요.",
+  surprise:"생일에 예상하지 못한 선물을 받았을 때 사용하는 단어예요.",
+  seaweed:"한국 생일 음식인 미역국의 핵심 재료예요.",
+  remind:"remember와 관련이 있어요. 누군가에게 어떤 일을 기억나게 해요.",
+  life:"Long noodles mean a long ___. 문장에 들어가는 단어를 떠올려 보세요.",
+  cut:"가위로 종이를 자르거나 국수를 자르는 행동이에요.",
+  hang:"벽이나 천장에 그림이나 장식을 걸 때 사용하는 동사예요.",
+  hit:"공이나 피냐타를 치는 행동이에요.",
+  pull:"문을 열 때 손잡이를 몸 쪽으로 잡아당기는 행동이에요.",
+  wish:"생일 케이크 촛불을 끄기 전에 마음속으로 비는 것이에요.",
+  "blow out":"촛불을 입으로 바람을 불어 끄는 표현이에요. 두 단어로 이루어져 있어요.",
+  tradition:"명절이나 생일처럼 오래 이어져 온 풍습을 가리켜요."
+ };
+ return hints[q.w.en]||"예문과 단어의 의미를 다시 떠올려 보세요.";
+}
+
+/* 연습 및 실전 */
+let sessions={practice:null,real:null},timerHandle=null;
+
+function startPractice(){
+ const selected=[...document.querySelectorAll("#practiceTypeChoices input:checked")].map(x=>x.value);
+ if(!selected.length){toast("문제 유형을 하나 이상 선택해 주세요.");return}
+ const count=Number(document.getElementById("practiceCount").value);
+ const pool=shuffle(WORDS).slice(0,count);
+ const qs=pool.map(w=>makeQuestion(selected[Math.floor(Math.random()*selected.length)],w));
+ sessions.practice={qs,index:0,score:0,mode:"practice"};
+ document.getElementById("practiceSetup").classList.add("hidden");
+ document.getElementById("practiceResult").classList.add("hidden");
+ document.getElementById("practicePlay").classList.remove("hidden");
+ saveResume("practice");
+ renderQuestion("practice");
+}
+
+function startReal(){
+ const selected=[...document.querySelectorAll("#typeChoices input:checked")].map(x=>x.value);
+ if(!selected.length){toast("문제 유형을 하나 이상 선택해 주세요.");return}
+ const count=Number(document.getElementById("realCount").value);
+ const pool=shuffle(WORDS).slice(0,count);
+ const qs=pool.map(w=>makeQuestion(selected[Math.floor(Math.random()*selected.length)],w));
+ sessions.real={qs,index:0,score:0,mode:"real"};
+ document.getElementById("realSetup").classList.add("hidden");
+ document.getElementById("realResult").classList.add("hidden");
+ document.getElementById("matchPlay").classList.add("hidden");
+ document.getElementById("realPlay").classList.remove("hidden");
+ saveResume("real");
+ renderQuestion("real");
+}
+
+function renderQuestion(mode){
+ clearInterval(timerHandle);
+ const s=sessions[mode];if(!s)return;
+ if(s.index>=s.qs.length){finishMode(mode);return}
+ const q=s.qs[s.index],prefix=mode;
+ document.getElementById(prefix+"Meta").textContent=`${s.index+1} / ${s.qs.length}`;
+ if(mode==="practice"){
+  document.getElementById("practiceScore").textContent="정답 "+s.score+"개";
+  document.getElementById("practiceProgress").style.width=(s.index/s.qs.length*100)+"%";
+ }
+ document.getElementById(prefix+"Question").innerHTML=q.prompt;
+ document.getElementById(prefix+"Feedback").innerHTML=q.feedback||"";
+ const area=document.getElementById(prefix+"AnswerArea");area.innerHTML="";
+
+ if(q.finalized){
+  document.getElementById(prefix+"AnswerArea").innerHTML="<p class='muted'>이미 답변을 완료한 문제예요.</p>";
+  document.getElementById(prefix+"Next").classList.remove("hidden");
+  return;
+ }
+
+ if(q.options){
+  const choices=document.createElement("div");choices.className="choices";
+  q.options.forEach((option,i)=>{
+   const b=document.createElement("button");b.className="choice";b.textContent=(i+1)+". "+option;
+   b.onclick=()=>submitAnswer(mode,option,b);choices.appendChild(b);
+  });
+  area.appendChild(choices);
+ }else{
+  const input=document.createElement("input");input.className="answer-input";input.placeholder="정답을 입력하세요";input.id=prefix+"Input";
+  const submit=document.createElement("button");submit.className="btn primary";submit.textContent="정답 확인";
+  submit.onclick=()=>submitAnswer(mode,input.value,submit);
+  area.append(input,submit);
+  input.addEventListener("keydown",e=>{if(e.key==="Enter")submit.click()});
+ }
+ const hint=document.createElement("button");hint.className="btn yellow";hint.style.marginTop="10px";hint.textContent="💡 힌트 보기";
+ hint.disabled=!!q.hintShown;
+ hint.onclick=()=>{
+  if(q.hintShown||q.finalized)return;
+  q.hintShown=true;addGift(-1);data.hints++;save();
+  document.getElementById(prefix+"Feedback").innerHTML="<div class='feedback'>💡 "+usefulHint(q)+"</div>";
+  saveResume(mode);
+ };
+ area.appendChild(hint);
+ document.getElementById(prefix+"Next").classList.add("hidden");
+ if(mode==="real"){
+  document.getElementById("realTimer").textContent="15초";
+  document.getElementById("timerBar").style.width="100%";
+  startTimer(q);
+ }
+ saveResume(mode);
+}
+
+function submitAnswer(mode,answer,el){
+ const s=sessions[mode],q=s.qs[s.index];
+ if(!q||q.finalized)return;
+ q.attempts++;
+ const ok=acceptedAnswer(q,answer);
+ if(ok){
+  if(q.attempts===1)q.firstCorrect=true;
+  finalizeQuestion(mode,true);return;
+ }
+ data.wrongSubmissions++;
+ if(q.attempts===1){
+  q.firstCorrect=false;
+  wordStats(q.w.id).firstWrong++;
+  document.getElementById(mode+"Feedback").innerHTML="<div class='feedback'>아쉬워요! 한 번 더 도전해 보세요. 💪</div>";
+  if(el&&el.classList)el.classList.add("wrong");
+  if(mode==="real"){
+   clearInterval(timerHandle);startTimer(q);
+  }
+  save();saveResume(mode);return;
+ }
+ finalizeQuestion(mode,false);
+}
+
+function finalizeQuestion(mode,correct){
+ const s=sessions[mode],q=s.qs[s.index];if(q.finalized)return;
+ q.finalized=true;q.correct=correct;
+ const ws=wordStats(q.w.id);
+ ws.reviewed=true;if(!data.reviewed.includes(q.w.id))data.reviewed.push(q.w.id);
+ if(correct){s.score++;ws.correct++;addGift(1,"정답 보상")}
+ else{ws.wrong++;ws.wrongReviewCleared=false}
+ data.totalQuestions++;if(correct)data.finalCorrect++;
+ if(q.firstCorrect)data.firstCorrect++;
+ if(!data.types[q.type])data.types[q.type]={total:0,wrong:0};
+ data.types[q.type].total++;
+ if(!q.firstCorrect)data.types[q.type].wrong++;
+ const answerText=correct?"정답이에요! 🎉":"정답은 "+q.w.en+" · "+q.w.ko+"이에요.";
+ q.feedback=`<div class='feedback'>${answerText}<br><span class='small'>${q.w.example}<br>${q.w.exampleKo}</span></div>`;
+ document.getElementById(mode+"Feedback").innerHTML=q.feedback;
+ document.getElementById(mode+"AnswerArea").querySelectorAll("button,input").forEach(x=>x.disabled=true);
+ document.getElementById(mode+"Next").classList.remove("hidden");
+ save();saveResume(mode);if(mode==="real")clearInterval(timerHandle);
+}
+
+function nextQuestion(mode){
+ const s=sessions[mode];if(!s)return;
+ if(!s.qs[s.index].finalized){toast("먼저 문제를 마무리해 주세요.");return}
+ s.index++;
+ saveResume(mode);
+ renderQuestion(mode);
+}
+
+function quitMode(mode){
+ clearInterval(timerHandle);
+ const s=sessions[mode];if(!s)return;
+ const answered=s.qs.filter(q=>q.finalized).length;
+ const result=document.getElementById(mode+"Result");
+ result.innerHTML=`<h2>학습을 마쳤어요!</h2>
+ <p>전체 ${s.qs.length}문제 중 ${answered}문제를 완료했어요.</p>
+ <p>정답 ${s.score}개 · 미완료 ${s.qs.length-answered}개</p>
+ <div class="btn-row"><button class="btn primary" onclick="resumeLearning()">이어서 학습하기</button><button class="btn" onclick="resetMode('${mode}')">새로 시작하기</button><button class="btn" onclick="goTab('report')">레포트 보기</button></div>`;
+ document.getElementById(mode+"Play").classList.add("hidden");result.classList.remove("hidden");
+ saveResume(mode);
+}
+
+function finishMode(mode){
+ clearInterval(timerHandle);const s=sessions[mode],result=document.getElementById(mode+"Result");
+ result.innerHTML=`<h2>🎉 ${mode==="real"?"실전":"연습"} 완료!</h2>
+ <div class="gift-box"><div class="gift-icon">🎁</div><div>최종 정답<strong>${s.score} / ${s.qs.length}</strong></div></div>
+ <p>정답률 ${Math.round(s.score/s.qs.length*100)}%</p>
+ <div class="btn-row"><button class="btn primary" onclick="resetMode('${mode}')">다시 도전하기</button><button class="btn" onclick="goTab('report')">레포트 보기</button></div>`;
+ document.getElementById(mode+"Play").classList.add("hidden");result.classList.remove("hidden");
+ data.resume=null;
+ save();
+}
+
+function resetMode(mode){
+ clearInterval(timerHandle);
+ sessions[mode]=null;
+ if(mode==="practice"){
+  document.getElementById("practiceSetup").classList.remove("hidden");
+  document.getElementById("practiceResult").classList.add("hidden");
+  document.getElementById("practicePlay").classList.add("hidden");
+ }else{
+  document.getElementById("realSetup").classList.remove("hidden");
+  document.getElementById("realResult").classList.add("hidden");
+  document.getElementById("realPlay").classList.add("hidden");
+ }
+ data.resume=null;save();
+}
+
+function startTimer(q){
+ clearInterval(timerHandle);
+ let remaining=15;
+ document.getElementById("realTimer").textContent=remaining+"초";
+ document.getElementById("timerBar").style.width="100%";
+ timerHandle=setInterval(()=>{
+  remaining--;
+  document.getElementById("realTimer").textContent=remaining+"초";
+  document.getElementById("timerBar").style.width=(remaining/15*100)+"%";
+  if(remaining<=0){
+   clearInterval(timerHandle);
+   if(q.finalized)return;
+   q.attempts++;
+   data.wrongSubmissions++;
+   if(q.attempts===1){
+    q.firstCorrect=false;wordStats(q.w.id).firstWrong++;
+    document.getElementById("realFeedback").innerHTML="<div class='feedback'>시간이 끝났어요. 한 번 더 도전할 수 있어요! 15초가 다시 주어집니다.</div>";
+    save();saveResume("real");startTimer(q);
+   }else finalizeQuestion("real",false);
+  }
+ },1000);
+}
+
+/* 한영 매칭 */
+let matchState=null,matchTimerHandle=null;
+function startMatch(){
+ clearInterval(matchTimerHandle);
+ const pool=shuffle(WORDS).slice(0,7);
+ matchState={pool,selected:null,matched:[],start:Date.now(),done:false,previousBest:data.matchBest};
+ document.getElementById("realSetup").classList.add("hidden");
+ document.getElementById("realPlay").classList.add("hidden");
+ document.getElementById("realResult").classList.add("hidden");
+ document.getElementById("matchPlay").classList.remove("hidden");
+ document.getElementById("matchTimer").textContent="00:00";
+ document.getElementById("matchCurrentTime").textContent="00:00";
+ document.getElementById("matchPreviousBest").textContent=data.matchBest==null?"기록 없음":formatClock(data.matchBest);
+ document.getElementById("matchFeedback").textContent="영어 단어를 먼저 선택하세요.";
+ document.querySelectorAll("#matchPlay .match-end-actions").forEach(x=>x.remove());
+ renderMatch();
+ saveResume("match");
+ matchTimerHandle=setInterval(()=>{
+  if(!matchState||matchState.done)return;
+  const elapsed=Math.floor((Date.now()-matchState.start)/1000);
+  document.getElementById("matchTimer").textContent=formatClock(elapsed);
+  document.getElementById("matchCurrentTime").textContent=formatClock(elapsed);
+ },250);
+}
+
+function renderMatch(){
+ const s=matchState;
+ document.getElementById("matchEnglish").innerHTML="";
+ document.getElementById("matchKorean").innerHTML="";
+ shuffle(s.pool).forEach(w=>{
+  const b=document.createElement("button");b.className="match-item";b.id="me"+w.id;b.textContent=w.en;
+  b.onclick=()=>selectMatch(w.id,"en");document.getElementById("matchEnglish").appendChild(b);
+ });
+ shuffle(s.pool).forEach(w=>{
+  const b=document.createElement("button");b.className="match-item";b.id="mk"+w.id;b.textContent=w.ko;
+  b.onclick=()=>selectMatch(w.id,"ko");document.getElementById("matchKorean").appendChild(b);
+ });
+ document.getElementById("matchProgress").style.width="0%";
+}
+
+function selectMatch(id,side){
+ if(!matchState||matchState.done)return;
+ if(side==="en"){
+  if(matchState.matched.includes(id))return;
+  matchState.selected=id;
+  document.querySelectorAll("#matchEnglish button").forEach(b=>b.classList.remove("selected"));
+  document.getElementById("me"+id).classList.add("selected");
+  document.getElementById("matchFeedback").textContent="이제 알맞은 한국어 뜻을 선택하세요.";
+  return;
+ }
+ if(matchState.selected===null){toast("먼저 영어 단어를 선택하세요.");return}
+ if(matchState.matched.includes(id))return;
+ const selected=matchState.selected;
+ if(selected===id){
+  matchState.matched.push(id);
+  ["me"+id,"mk"+id].forEach(key=>{
+   const el=document.getElementById(key);el.classList.add("matched");el.disabled=true;
+  });
+  document.getElementById("matchFeedback").textContent="정답이에요! 🎁 선물 1개 획득!";
+  addGift(1,"매칭 정답 보상");
+  const ws=wordStats(id);ws.reviewed=true;ws.correct++;
+  if(!data.reviewed.includes(id))data.reviewed.push(id);
+  data.totalQuestions++;data.finalCorrect++;data.firstCorrect++;
+  if(!data.types.match)data.types.match={total:0,wrong:0};
+  data.types.match.total++;save();
+ }else{
+  document.getElementById("matchFeedback").textContent="아직 짝이 맞지 않아요. 다시 선택해 보세요.";
+  data.wrongSubmissions++;
+  if(!data.types.match)data.types.match={total:0,wrong:0};
+  data.types.match.wrong++;
+  wordStats(selected).wrong++;wordStats(selected).wrongReviewCleared=false;
+  wordStats(id).wrong++;wordStats(id).wrongReviewCleared=false;
+  save();
+ }
+ matchState.selected=null;
+ document.querySelectorAll("#matchEnglish button").forEach(b=>b.classList.remove("selected"));
+ document.getElementById("matchProgress").style.width=matchState.matched.length/matchState.pool.length*100+"%";
+ if(matchState.matched.length===matchState.pool.length)endMatch(true);
+}
+
+function endMatch(won){
+ if(!matchState||matchState.done)return;
+ clearInterval(matchTimerHandle);matchState.done=true;
+ const elapsed=Math.max(0,Math.floor((Date.now()-matchState.start)/1000));
+ let message="";
+ if(won){
+  const previous=data.matchBest;
+  data.matchGames++;
+  if(previous===null||previous===undefined){
+   data.matchBest=elapsed;message="🎉 첫 매칭 기록을 저장했어요!";
+  }else if(elapsed<previous){
+   data.matchBest=elapsed;message="🏆 최고 기록 갱신! 이전 기록보다 "+(previous-elapsed)+"초 빨라졌어요!";
+  }else if(elapsed===previous){
+   message="👏 이전 최고 기록과 같은 시간이에요!";
+  }else{
+   message="완료했어요! 최고 기록까지 "+(elapsed-previous)+"초 남았어요.";
+  }
+  save();
+  document.getElementById("matchFeedback").innerHTML=`🎉 모든 단어를 연결했어요!<br><b>완료 시간: ${formatClock(elapsed)}</b><br>${message}`;
+ }else{
+  document.getElementById("matchFeedback").textContent="게임을 종료했어요. 다음에 다시 도전해 보세요.";
+ }
+ document.getElementById("matchTimer").textContent=formatClock(elapsed);
+ document.getElementById("matchCurrentTime").textContent=formatClock(elapsed);
+ document.getElementById("matchPreviousBest").textContent=data.matchBest==null?"기록 없음":formatClock(data.matchBest);
+ data.resume=null;save();
+ const actions=document.createElement("div");actions.className="btn-row match-end-actions";
+ const again=document.createElement("button");again.className="btn primary";again.textContent="다시 도전";again.onclick=startMatch;
+ const exit=document.createElement("button");exit.className="btn";exit.textContent="나가기";exit.onclick=quitMatch;
+ actions.append(again,exit);document.getElementById("matchPlay").appendChild(actions);
+}
+
+function quitMatch(){
+ clearInterval(matchTimerHandle);matchState=null;
+ document.getElementById("matchPlay").classList.add("hidden");
+ document.getElementById("realSetup").classList.remove("hidden");
+ data.resume=null;save();
+}
+
+/* 오답 복습: 한국어 뜻 → 영어 주관식 */
+let wrongReviewSession=null;
+
+function getActiveWrongWords(){
+ return WORDS.filter(w=>{
+  const ws=wordStats(w.id);
+  return ws.wrong>0&&!ws.wrongReviewCleared;
+ });
+}
+
+function startReview(type){
+ if(type==="wrong"){
+  document.getElementById("reviewFilter").value="wrong";
+  renderReview();
+  document.getElementById("wrongReviewResult").classList.add("hidden");
+  const active=getActiveWrongWords();
+  if(!active.length){
+   toast("복습할 오답 단어가 없어요! 🎉");
+   document.getElementById("wrongReviewPlay").classList.add("hidden");
+   return;
+  }
+  startWrongReview(active.map(w=>w.id));
+  return;
+ }
+ document.getElementById("reviewFilter").value=type;
+ document.getElementById("wrongReviewPlay").classList.add("hidden");
+ document.getElementById("wrongReviewResult").classList.add("hidden");
+ renderReview();
+}
+
+function startWrongReview(ids){
+ wrongReviewSession={
+  ids:[...ids],
+  index:0,
+  correct:0,
+  wrong:0,
+  answered:false,
+  lastCorrect:null,
+  done:false
+ };
+ document.getElementById("wrongReviewPlay").classList.remove("hidden");
+ document.getElementById("wrongReviewResult").classList.add("hidden");
+ renderWrongReviewQuestion();
+ saveResume("wrongReview");
+}
+
+function renderWrongReviewQuestion(){
+ const s=wrongReviewSession;
+ if(!s||s.done)return;
+ if(s.index>=s.ids.length){
+  finishWrongReview();
+  return;
+ }
+ const w=WORDS.find(x=>x.id===s.ids[s.index]);
+ if(!w){
+  s.index++;
+  renderWrongReviewQuestion();
+  return;
+ }
+
+ document.getElementById("wrongReviewProgress").textContent=(s.index+1)+" / "+s.ids.length;
+ document.getElementById("wrongReviewBar").style.width=(s.index/s.ids.length*100)+"%";
+ document.getElementById("wrongReviewMeaning").textContent=w.ko;
+ document.getElementById("wrongReviewFeedback").innerHTML="";
+ document.getElementById("wrongReviewNext").classList.add("hidden");
+
+ const input=document.getElementById("wrongReviewInput");
+ const check=document.getElementById("wrongReviewCheck");
+ input.disabled=false;
+ check.disabled=false;
+
+ if(s.answered){
+  input.value=s.lastAnswer||"";
+  input.disabled=true;
+  check.disabled=true;
+  document.getElementById("wrongReviewFeedback").innerHTML=s.lastCorrect
+   ?`<div class="feedback">🎉 정답이에요! <b>${w.en}</b><br>이 단어는 오답 복습 목록에서 제외됐어요.</div>`
+   :`<div class="feedback">아쉬워요! 정답은 <b>${w.en}</b>이에요.<br>이 단어는 다음 복습에도 다시 나와요.</div>`;
+  document.getElementById("wrongReviewNext").classList.remove("hidden");
+ }else{
+  input.value="";
+  input.placeholder="영어 단어를 입력하세요";
+  setTimeout(()=>input.focus(),80);
+ }
+ saveResume("wrongReview");
+}
+
+function isCorrectWrongReview(w,input){
+ const englishAnswers={
+  "blow out":["blow out","blows out"],
+  "hang":["hang","hangs"],
+  "remind":["remind","reminds"],
+  "pull":["pull","pulls"],
+  "tradition":["tradition","traditions"]
+ };
+ const allowed=englishAnswers[w.en]||[w.en];
+ return allowed.some(answer=>normalizeLoose(answer)===normalizeLoose(input));
+}
+
+function checkWrongReviewAnswer(){
+ const s=wrongReviewSession;
+ if(!s||s.done||s.answered)return;
+ const w=WORDS.find(x=>x.id===s.ids[s.index]);
+ if(!w)return;
+ const input=document.getElementById("wrongReviewInput");
+ const answer=input.value.trim();
+ if(!answer){
+  toast("영어 단어를 입력해 주세요.");
+  input.focus();
+  return;
+ }
+
+ const correct=isCorrectWrongReview(w,answer);
+ s.answered=true;
+ s.lastCorrect=correct;
+ s.lastAnswer=answer;
+
+ const ws=wordStats(w.id);
+ if(correct){
+  s.correct++;
+  ws.wrongReviewCleared=true;
+  ws.reviewed=true;
+  if(!data.reviewed.includes(w.id))data.reviewed.push(w.id);
+  document.getElementById("wrongReviewFeedback").innerHTML=
+   `<div class="feedback">🎉 정답이에요! <b>${w.en}</b><br>이 단어는 오답 복습 목록에서 제외됐어요.</div>`;
+ }else{
+  s.wrong++;
+  ws.wrongReviewCleared=false;
+  document.getElementById("wrongReviewFeedback").innerHTML=
+   `<div class="feedback">아쉬워요! 정답은 <b>${w.en}</b>이에요.<br>이 단어는 다음 복습에도 다시 나와요.</div>`;
+ }
+
+ input.disabled=true;
+ document.getElementById("wrongReviewCheck").disabled=true;
+ document.getElementById("wrongReviewNext").classList.remove("hidden");
+ save();
+ saveResume("wrongReview");
+ renderReview();
+}
+
+document.getElementById("wrongReviewInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")checkWrongReviewAnswer();
+});
+
+function nextWrongReview(){
+ const s=wrongReviewSession;
+ if(!s||!s.answered)return;
+ s.index++;
+ s.answered=false;
+ s.lastCorrect=null;
+ s.lastAnswer="";
+ if(s.index>=s.ids.length){
+  finishWrongReview();
+  return;
+ }
+ renderWrongReviewQuestion();
+ saveResume("wrongReview");
+}
+
+function finishWrongReview(){
+ const s=wrongReviewSession;
+ if(!s)return;
+ s.done=true;
+ data.resume=null;
+ save();
+
+ document.getElementById("wrongReviewPlay").classList.add("hidden");
+ const result=document.getElementById("wrongReviewResult");
+ const remaining=getActiveWrongWords().length;
+ result.classList.remove("hidden");
+ result.innerHTML=`
+  <h2>🎉 오답 복습 완료!</h2>
+  <div class="gift-box">
+   <div class="gift-icon">🎀</div>
+   <div>복습 결과<strong>${s.correct} / ${s.ids.length}개 정답</strong></div>
+  </div>
+  <div class="report-grid">
+   <div class="report-stat">맞힌 단어<strong>${s.correct}개</strong></div>
+   <div class="report-stat">다시 틀린 단어<strong>${s.wrong}개</strong></div>
+   <div class="report-stat">남은 오답 단어<strong>${remaining}개</strong></div>
+  </div>
+  <p class="muted">정답을 맞힌 단어는 오답 복습 목록에서 제외했어요. 다시 틀린 단어는 다음 복습에서 다시 만날 수 있어요.</p>
+  <div class="btn-row">
+   <button class="btn primary" onclick="startReview('wrong')">남은 오답 다시 복습하기</button>
+   <button class="btn" onclick="renderReview()">복습 현황 보기</button>
+  </div>`;
+ wrongReviewSession=null;
+ renderReview();
+}
+
+function quitWrongReview(){
+ if(!wrongReviewSession)return;
+ saveResume("wrongReview");
+ document.getElementById("wrongReviewPlay").classList.add("hidden");
+ toast("복습 진행 상황을 저장했어요. 홈에서 이어서 할 수 있어요!");
+}
+
+/* 복습 단어 목록 */
+function renderReview(){
+ const reviewed=data.reviewed||[];
+ document.getElementById("reviewedWords").textContent=reviewed.length+"개";
+ document.getElementById("notReviewedWords").textContent=(WORDS.length-reviewed.length)+"개";
+ const wrong=WORDS.filter(w=>(wordStats(w.id).wrong||0)>0);
+ document.getElementById("wrongWords").textContent=wrong.length+"개";
+ document.getElementById("reviewProgress").style.width=reviewed.length/WORDS.length*100+"%";
+ const f=document.getElementById("reviewFilter").value;
+ const arr=WORDS.filter(w=>{
+  if(f==="reviewed")return reviewed.includes(w.id);
+  if(f==="unreviewed")return !reviewed.includes(w.id);
+  if(f==="wrong")return wordStats(w.id).wrong>0;
+  return true;
+ });
+ const grid=document.getElementById("reviewGrid");grid.innerHTML="";
+ arr.forEach(w=>{
+  const ws=wordStats(w.id);
+  const activeWrong=ws.wrong>0&&!ws.wrongReviewCleared;
+  const card=document.createElement("div");card.className="word-card";
+  card.innerHTML=`<div class="word">${w.en}</div><div class="meaning">${w.ko}</div>
+   <div class="small muted">오답 ${ws.wrong||0}회 · 정답 ${ws.correct||0}회</div>
+   <span class="status-pill ${reviewed.includes(w.id)?"done":"todo"}">${reviewed.includes(w.id)?"복습 완료":"미복습"}</span>
+   ${ws.wrong>0?`<div style="margin-top:8px"><span class="status-pill ${activeWrong?"todo":"done"}">${activeWrong?"오답 복습 대기":"오답 복습 완료"}</span></div>`:""}`;
+  const actions=document.createElement("div");actions.className="mini-actions";
+  const listen=document.createElement("button");listen.className="btn";listen.textContent="🔊 듣기";listen.onclick=()=>speak(w.en);
+  const done=document.createElement("button");done.className="btn green";done.textContent="복습 완료 표시";done.onclick=()=>reviewOne(w.id);
+  actions.append(listen,done);card.appendChild(actions);grid.appendChild(card);
+ });
+ if(!arr.length)grid.innerHTML="<p class='muted'>해당하는 단어가 없어요.</p>";
+}
+function reviewOne(id){
+ if(!data.reviewed.includes(id))data.reviewed.push(id);
+ wordStats(id).reviewed=true;save();renderReview();
+}
+
+/* 레포트 */
+function renderReport(){
+ updateStats();
+ const acc=data.totalQuestions?Math.round(data.finalCorrect/data.totalQuestions*100):0;
+ const firstAcc=data.totalQuestions?Math.round(data.firstCorrect/data.totalQuestions*100):0;
+ document.getElementById("rTime").textContent=formatTime(totalTime());
+ document.getElementById("rAccuracy").textContent=acc+"%";
+ document.getElementById("rFirstAccuracy").textContent=firstAcc+"%";
+ document.getElementById("rQuestions").textContent=data.totalQuestions+"회";
+ document.getElementById("rWrong").textContent=data.wrongSubmissions+"회";
+ document.getElementById("rGifts").textContent=data.gifts+"개";
+ document.getElementById("rReviewed").textContent=data.reviewed.length+" / "+WORDS.length;
+ document.getElementById("rMatchBest").textContent=data.matchBest==null?"기록 없음":formatClock(data.matchBest);
+ drawTimeChart();drawAccuracyChart();drawReviewChart();renderTypeReport();renderWordReport();
+}
+
+function drawCanvas(id,height=230){
+ const c=document.getElementById(id),ctx=c.getContext("2d"),dpr=window.devicePixelRatio||1;
+ const width=c.clientWidth||800;c.width=width*dpr;c.height=height*dpr;ctx.scale(dpr,dpr);
+ ctx.clearRect(0,0,width,height);return {ctx,width,height};
+}
+function drawTimeChart(){
+ const {ctx,width,height}=drawCanvas("timeChart");
+ const days=Object.keys(data.daily).sort().slice(-7);
+ const vals=days.map(d=>Math.round(data.daily[d]/60*10)/10);
+ const max=Math.max(1,...vals);
+ ctx.font="12px sans-serif";ctx.fillStyle="#8e7b73";
+ if(!days.length){ctx.fillText("아직 학습 시간 기록이 없어요.",20,40);return}
+ days.forEach((d,i)=>{
+  const x=40+i*((width-80)/Math.max(1,days.length));
+  const barH=(vals[i]/max)*(height-65);
+  ctx.fillStyle="#e99aaf";ctx.fillRect(x,height-35-barH,Math.max(18,Math.min(35,(width-100)/days.length-8)),barH);
+  ctx.fillStyle="#8e7b73";ctx.fillText(d.slice(5),x-3,height-14);
+  ctx.fillText(vals[i]+"m",x-3,Math.max(15,height-40-barH));
+ });
+}
+function drawAccuracyChart(){
+ const {ctx,width,height}=drawCanvas("accuracyChart");
+ const correct=data.finalCorrect,wrong=Math.max(0,data.totalQuestions-correct);
+ const first=data.firstCorrect;
+ const values=[first,correct-first,wrong],labels=["첫 시도 정답","재도전 후 정답","최종 오답"];
+ const colors=["#a8c9a2","#f6d88b","#e9a0ad"];
+ values.forEach((v,i)=>{
+  const y=35+i*62,w=(width-150)*v/Math.max(1,data.totalQuestions);
+  ctx.fillStyle="#f4ece8";ctx.fillRect(130,y,width-170,25);
+  ctx.fillStyle=colors[i];ctx.fillRect(130,y,w,25);
+  ctx.fillStyle="#70564e";ctx.font="13px sans-serif";
+  ctx.fillText(labels[i],10,y+18);ctx.fillText(v+"회",Math.min(width-40,135+w),y+18);
+ });
+}
+function drawReviewChart(){
+ const {ctx,width}=drawCanvas("reviewChart",220);
+ const done=data.reviewed.length,not=WORDS.length-done,x=30,y=65,w=width-60;
+ ctx.fillStyle="#f4ece8";ctx.fillRect(x,y,w,36);
+ ctx.fillStyle="#a8c9a2";ctx.fillRect(x,y,w*done/WORDS.length,36);
+ ctx.fillStyle="#70564e";ctx.font="14px sans-serif";
+ ctx.fillText(`복습 완료 ${done}개`,x,y+65);
+ ctx.fillText(`미복습 ${not}개`,Math.max(x+w-100,x),y+65);
+}
+function renderTypeReport(){
+ const entries=Object.entries(data.types).map(([k,v])=>({name:TYPE_NAMES[k]||k,wrong:v.wrong,total:v.total}))
+ .sort((a,b)=>b.wrong-a.wrong);
+ document.getElementById("typeReport").innerHTML=entries.length?entries.map(x=>`
+ <div class="bar-row"><span>${x.name}</span><div class="bar-track"><div class="bar-fill" style="width:${x.total?x.wrong/x.total*100:0}%"></div></div><b>${x.wrong}</b></div>`).join(""):"<p class='muted'>아직 문제 풀이 기록이 없어요.</p>";
+}
+function renderWordReport(){
+ const arr=WORDS.map(w=>({name:w.en,wrong:wordStats(w.id).wrong||0}))
+ .filter(x=>x.wrong>0).sort((a,b)=>b.wrong-a.wrong).slice(0,8);
+ document.getElementById("wordReport").innerHTML=arr.length?arr.map(x=>`
+ <div class="bar-row"><span>${x.name}</span><div class="bar-track"><div class="bar-fill" style="width:${x.wrong/Math.max(1,arr[0].wrong)*100}%"></div></div><b>${x.wrong}</b></div>`).join(""):"<p class='muted'>아직 오답 기록이 없어요.</p>";
+}
+
+/* PDF */
+function downloadPDF(){
+ saveTime();
+ renderReport();
+
+ const firstAcc=data.totalQuestions?Math.round(data.firstCorrect/data.totalQuestions*100):0;
+ const finalAcc=data.totalQuestions?Math.round(data.finalCorrect/data.totalQuestions*100):0;
+ const days=Object.keys(data.daily).sort().slice(-7);
+ const maxTime=Math.max(1,...days.map(d=>data.daily[d]));
+
+ const timeBars=days.length?days.map(d=>{
+  const val=data.daily[d],pct=Math.max(2,val/maxTime*100);
+  return `<div class="chart-row"><span>${d}</span><div class="track"><i style="width:${pct}%"></i></div><b>${formatTime(val)}</b></div>`;
+ }).join(""):"<p>학습 시간 기록이 아직 없습니다.</p>";
+
+ const typeEntries=Object.entries(data.types).sort((a,b)=>b[1].wrong-a[1].wrong);
+ const typeRows=typeEntries.length?typeEntries.map(([k,v])=>
+  `<div class="chart-row"><span>${TYPE_NAMES[k]||k}</span><div class="track"><i style="width:${v.total?Math.max(2,v.wrong/v.total*100):0}%"></i></div><b>${v.wrong}회</b></div>`
+ ).join(""):"<p>문제 유형별 기록이 아직 없습니다.</p>";
+
+ const wordEntries=WORDS.map(w=>({w,count:wordStats(w.id).wrong||0}))
+  .filter(x=>x.count>0).sort((a,b)=>b.count-a.count).slice(0,8);
+
+ const wordRows=wordEntries.length?wordEntries.map(x=>
+  `<div class="chart-row"><span>${x.w.en} (${x.w.ko})</span><div class="track"><i style="width:${x.count/Math.max(1,wordEntries[0].count)*100}%"></i></div><b>${x.count}회</b></div>`
+ ).join(""):"<p>오답 기록이 아직 없습니다.</p>";
+
+ const reviewed=data.reviewed.length,notReviewed=WORDS.length-reviewed;
+ const firstOnly=data.firstCorrect;
+ const retryCorrect=Math.max(0,data.finalCorrect-data.firstCorrect);
+ const finalWrong=Math.max(0,data.totalQuestions-data.finalCorrect);
+
+ const reportHtml=`<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Gift Vocabulary - 학습 레포트</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Malgun Gothic","맑은 고딕","Noto Sans KR",Arial,sans-serif;color:#493b36;margin:0;padding:30px;background:#fff;line-height:1.55}
+h1{font-size:25px;margin:0 0 6px;color:#a95e75}
+h2{font-size:17px;margin:25px 0 12px;border-bottom:2px solid #f1dce2;padding-bottom:8px}
+.sub{color:#88766f;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.stat{background:#fff5f5;border:1px solid #f1dce2;border-radius:10px;padding:12px;font-size:12px;break-inside:avoid}
+.stat b{display:block;font-size:21px;color:#c66b87;margin-top:5px}
+.chart-row{display:grid;grid-template-columns:170px 1fr 65px;gap:10px;align-items:center;margin:10px 0;font-size:12px;break-inside:avoid}
+.track{height:13px;background:#f2ece9;border-radius:10px;overflow:hidden}
+.track i{display:block;height:100%;background:#e99aaf;border-radius:10px}
+.review-track{height:24px;background:#f2ece9;border-radius:10px;overflow:hidden;display:flex}
+.review-done{background:#a8c9a2;height:100%}
+.review-left{background:#f6d88b;height:100%}
+.legend{font-size:12px;margin-top:8px;color:#776a65}
+.foot{margin-top:30px;padding-top:12px;border-top:1px solid #eee;color:#998b84;font-size:11px}
+.actions{margin:0 0 22px;display:flex;gap:10px}
+.actions button{border:0;background:#d96d8d;color:white;padding:11px 16px;border-radius:9px;font-size:14px;cursor:pointer}
+.actions span{font-size:12px;color:#88766f;align-self:center}
+@page{size:A4;margin:15mm}
+@media print{
+ body{padding:0}
+ .actions{display:none!important}
+ .stats,.chart-row{break-inside:avoid}
+ h2{break-after:avoid}
+}
+@media(max-width:600px){
+ body{padding:15px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .chart-row{grid-template-columns:100px 1fr 55px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="actions">
+ <button onclick="window.print()">📄 PDF로 저장 / 인쇄하기</button>
+ <span>인쇄 창에서 'PDF로 저장'을 선택하세요.</span>
+</div>
+<h1>🎂 Birthday Gift Vocabulary</h1>
+<div class="sub">학습 레포트 · ${today()}</div>
+
+<div class="stats">
+ <div class="stat">총 학습 시간<b>${formatTime(totalTime())}</b></div>
+ <div class="stat">최종 정답률<b>${finalAcc}%</b></div>
+ <div class="stat">첫 시도 정답률<b>${firstAcc}%</b></div>
+ <div class="stat">문제 풀이 수<b>${data.totalQuestions}회</b></div>
+ <div class="stat">오답 제출 횟수<b>${data.wrongSubmissions}회</b></div>
+ <div class="stat">획득한 선물<b>${data.gifts}개</b></div>
+ <div class="stat">복습 완료<b>${reviewed}/${WORDS.length}</b></div>
+ <div class="stat">매칭 최고 기록<b>${data.matchBest==null?"기록 없음":formatClock(data.matchBest)}</b></div>
+</div>
+
+<h2>⏱ 날짜별 학습 시간</h2>
+${timeBars}
+
+<h2>📈 학습 성과 그래프</h2>
+<div class="chart-row"><span>첫 시도 정답</span><div class="track"><i style="width:${data.totalQuestions?firstOnly/data.totalQuestions*100:0}%"></i></div><b>${firstOnly}회</b></div>
+<div class="chart-row"><span>재도전 후 정답</span><div class="track"><i style="width:${data.totalQuestions?retryCorrect/data.totalQuestions*100:0}%"></i></div><b>${retryCorrect}회</b></div>
+<div class="chart-row"><span>최종 오답</span><div class="track"><i style="width:${data.totalQuestions?finalWrong/data.totalQuestions*100:0}%"></i></div><b>${finalWrong}회</b></div>
+
+<h2>⚠️ 많이 틀리는 문제 유형</h2>
+${typeRows}
+
+<h2>📌 자주 틀리는 단어</h2>
+${wordRows}
+
+<h2>🎀 복습 진행 현황</h2>
+<div class="review-track">
+ <div class="review-done" style="width:${reviewed/WORDS.length*100}%"></div>
+ <div class="review-left" style="width:${notReviewed/WORDS.length*100}%"></div>
+</div>
+<div class="legend">복습 완료 ${reviewed}개 · 미복습 ${notReviewed}개</div>
+
+<div class="foot">Birthday Gift Vocabulary · 학습 기록은 이 브라우저에 저장된 데이터를 기준으로 합니다.</div>
+</body>
+</html>`;
+
+ const win=window.open("","_blank");
+ if(!win){
+  toast("팝업이 차단되었어요. 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.");
+  return;
+ }
+ win.document.open();
+ win.document.write(reportHtml);
+ win.document.close();
+ win.focus();
+}
+
+/* 초기화 */
+updateStats();
+showFlash();
+renderResumeInfo();
+renderReview();
+window.lessonMetrics=()=>({questions:data.totalQuestions,correct:data.finalCorrect,reviewed:data.reviewed.length,seconds:totalTime()});
+</script>
+</body>
+</html>

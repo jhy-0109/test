@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Detectives · 생일 탐정 캠프</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{color:#3e4632;font:18px/1.5 Jua,ui-rounded,"Arial Rounded MT Bold","Malgun Gothic",sans-serif;background:#d5ead9}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 0 95%,#bdd99c 0 20%,transparent 20.4%),radial-gradient(ellipse at 100% 95%,#aac994 0 32%,transparent 32.4%),linear-gradient(#c6e9eb,#eff2d4 70%,#b7d397);background-attachment:fixed}
+main{max-width:840px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 20px}
+h1{font-size:clamp(29px,6vw,48px);line-height:1;margin:4px 0;color:#365b45;text-shadow:0 3px #fff9dd}
+h2,p{margin:7px 0}small{letter-spacing:.04em;color:#486548}
+#count{white-space:nowrap;background:#886349;color:white;padding:6px 16px;border-radius:12px;box-shadow:0 4px #624936}
+article{padding:clamp(14px,3vw,26px);background:#fff8e3;border:3px solid #fffcf1;border-radius:28px;box-shadow:0 7px #c3aa82,0 16px 30px #435f412a}
+button{font:inherit;color:inherit;background:#fff3d3;border:2px solid #cfb88c;border-radius:18px;min-height:46px;padding:8px 15px;margin:5px;box-shadow:0 4px #ab9779;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:none}.primary{background:#427255;color:white;border-color:#427255}.mic{background:#ffd5ab}
+.stage{position:relative;isolation:isolate;overflow:hidden;text-align:center;border-radius:22px;padding:28px 10px 18px;background:radial-gradient(ellipse at 49% 130%,#e9cb94 0 41%,transparent 41.5%),radial-gradient(ellipse at 10% 115%,#92be80 0 60%,transparent 60.5%),radial-gradient(ellipse at 94% 110%,#abca82 0 59%,transparent 59.5%),linear-gradient(#9dd6dc,#e2f3df);box-shadow:inset 0 -6px #8a9f69}
+.stage:before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:16px;border-radius:0 0 12px 12px;background:repeating-linear-gradient(100deg,#fcdfae 0 28px,#dc9473 29px 57px);box-shadow:0 4px #74523f24}
+.stage:after{content:"";position:absolute;z-index:-1;bottom:16%;left:5%;width:38px;height:50px;border-radius:55%;background:#6c9e78;box-shadow:8px 3px #54896a,4px 18px 0 -13px #785b47,clamp(210px,59vw,640px) -15px 0 6px #80ae81}
+.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:48px 10px 30px}
+.card{background:linear-gradient(#fff9e9,#f0dcb8);min-width:85px}
+.face{--fur:#cf9879;--ear:50%;position:relative;display:block;width:1.34em;height:1.06em;margin:.3em auto .1em;border-radius:48% 48% 45% 45%;background:radial-gradient(ellipse at 30% 54%,#363938 0 4%,transparent 5%),radial-gradient(ellipse at 70% 54%,#363938 0 4%,transparent 5%),radial-gradient(ellipse at 50% 66%,#594538 0 5%,transparent 6%),radial-gradient(ellipse at 50% 76%,#fff2d6 0 17%,transparent 18%),radial-gradient(ellipse at 36% 25%,#fff5 0,transparent 50%),var(--fur);box-shadow:inset -.06em -.1em .09em #71554533,0 .09em .05em #74543c39;font-size:40px;animation:bob 2.8s ease-in-out infinite}
+.face:before,.face:after{content:"";position:absolute;z-index:-1;top:var(--top,-.16em);left:.04em;width:.39em;height:var(--height,.4em);background:var(--fur);border-radius:var(--ear);box-shadow:inset 0 0 0 .09em var(--fur),inset 0 0 0 .15em #e9b4a1;transform:rotate(-14deg)}
+.face:after{left:auto;right:.04em;transform:rotate(14deg)}
+.f1{--fur:#ece1c8;--top:-.42em;--height:.7em}.f2{--fur:#daa173;--ear:18% 80% 42% 65%}.f3{--fur:#a7b7b8;--height:.53em;--top:-.08em}.f4{--fur:#b5a5be;--ear:22% 70% 35% 60%}
+.actor{font-size:78px;margin-top:.5em}.talk{animation:bob .32s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.face{animation:none}}
+.bubble,.panel{padding:12px;margin:14px auto;background:#fffdf2;border:2px solid #e6d9b9;border-radius:18px}.bubble{max-width:530px}
+blockquote{font-size:1.25rem;line-height:1.35;margin:7px 0}
+output{display:block;background:#edf1de;padding:10px;border-radius:12px;min-height:44px}
+section,details{margin-top:16px}.map{position:relative;aspect-ratio:2;background:#b7dade;border:5px solid #d5bc91;border-radius:16px;overflow:hidden}
+.map svg{width:100%;height:100%}.pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#486346;color:white;padding:0 6px;font-size:13px}
+body{background-color:#ffc9b4;background-image:var(--festival),linear-gradient(#b7b3e4,#ffcfbd 53%,#8cba94);background-size:100% 100vh;background-position:center top}
+header{background:#fff6dfed;border-radius:20px;padding:10px 16px;box-shadow:0 4px #ac8d8844}
+.stage{background-color:#f6d9bc;background-image:var(--festival);background-size:100% 100%}
+.stage:before{display:none}
+.stage:after{width:4px;height:4px;left:5%;bottom:28%;border-radius:50%;background:#fff7af;box-shadow:1vw -16px 7px 2px #fff68c,6vw 12px 2px #fcffbb,18vw -28px 3px #fff9a9,45vw 5px 4px #fff9c1;animation:glimmer 3.8s ease-in-out infinite alternate}
+@keyframes glimmer{to{opacity:.38;transform:translate(4px,-7px)}}
+@media(prefers-reduced-motion:reduce){.stage:after{animation:none}}
+#who{background:#fff5dc;padding:3px 12px;border-radius:14px}
+.cards{padding-top:57px;padding-bottom:38px}
+</style>
+<style>
+:root{--bg:#fffaf2;--line:#f0e2dc;--main:#a94d6e;--blue:#a94d6e;--soft:#fff0f4;--ink:#70564e}
+html{background:#fffaf2;color:#70564e;font:16px/1.55 "Pretendard","Noto Sans KR",Arial,sans-serif}
+body{background-color:#fffaf2;color:#70564e;font-family:"Pretendard","Noto Sans KR",Arial,sans-serif}
+button,input,select,textarea{font-family:inherit}
+button,.btn,.tab,.top-tab{border-radius:13px}
+:focus-visible{outline:3px solid #a94d6e;outline-offset:2px}
+.card,.panel,.review{border-color:#f0e2dc;border-radius:22px;box-shadow:0 8px 24px #70564e17}
+header{background:linear-gradient(120deg,#ffe4eb,#fff0d9);color:#70564e;border-radius:25px;box-shadow:0 8px 24px #70564e17}
+h1,small{color:#70564e}header{box-shadow:0 8px 24px #70564e17}
+article{background:#fffaf2f3;border:1px solid #f0e2dc;box-shadow:0 8px 24px #70564e24}
+#count,.primary{background:#a94d6e;color:white;border-color:#a94d6e;box-shadow:none}
+button,.card,.mic{background:#fff0f4;color:#895167;border:1px solid #f6d5df;box-shadow:none}
+.bubble,.panel,output{background:#fffafa;border:1px solid #f0e2dc}
+.map{border-color:#f0e2dc}
+</style>
+
+
+<style>
+:root{--accent:#306d57;--tint:#e9f7ef;--line:#cee8db;--main:var(--accent);--rose:var(--accent);--blue:var(--accent);--soft:var(--tint);--pink2:var(--tint)}
+html,body{font:16px/1.6 "Pretendard","Noto Sans KR",Arial,sans-serif;color:#433b39}
+body{background:#fffaf2}
+header,.wrap>h1{background:linear-gradient(115deg,var(--tint),#fff9ee);color:#433b39;border:1px solid var(--line);border-radius:24px}
+header h1,.wrap>h1{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.25;color:var(--accent)}
+.card,.panel,.review,article#app{border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px #70564e17}
+button,input,select,textarea{font-family:inherit}
+button,.btn,.tab,.top-tab{border-radius:13px}
+button.primary,.tab.active,.top-tab.active,#count{background:var(--accent);border-color:var(--accent);color:#fff}
+button.secondary,.mic,.btn:not(.primary):not(.green):not(.yellow):not(.danger):not(.gray),.opt.sel{background:var(--tint);color:var(--accent);border-color:var(--line)}
+summary{color:var(--accent);font-weight:700;cursor:pointer}
+</style>
+<main><header><div><small>숲속 우체국 · 생일 탐정 캠프</small><h1>Birthday Detectives</h1></div><b id="count"></b></header><article id="app"></article></main>
+<script>
+// Draw one reusable paper-cut festival backdrop for the page and interview stage.
+function decorate(){
+ const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=520;
+ const g=canvas.getContext('2d');if(!g)return;
+ const sky=g.createLinearGradient(0,0,0,520);
+ sky.addColorStop(0,'#a7a8dc');sky.addColorStop(.48,'#ffcfb6');sky.addColorStop(1,'#b6dcaf');
+ g.fillStyle=sky;g.fillRect(0,0,1000,520);
+ function oval(x,y,w,h,color){
+  g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill();
+ }
+ oval(735,118,46,46,'#ffedbd');
+ for(const [x,y] of [[95,122],[430,97],[845,154]]){
+  oval(x,y,48,10,'#ffeedf');oval(x+12,y-6,23,12,'#ffeedf');
+ }
+ oval(160,500,690,286,'#b2c7aa');oval(880,490,620,243,'#8bb7a0');
+ oval(550,565,780,251,'#a8c98b');
+ for(let i=0;i<16;i++){
+  const x=i<8?i*23-45:1045-(i-8)*23,y=235+(i%4)*37;
+  g.fillStyle='#906c5a';g.fillRect(x-5,y,10,60);
+  oval(x,y-6,30,46,'#609184');oval(x-7,y-15,24,40,i%2?'#84b49a':'#97bb93');
+ }
+ for(let row=0;row<2;row++){
+  const sag=x=>12+row*30+Math.sin(x/1000*Math.PI)*(42-row*14);
+  g.strokeStyle='#79635f';g.lineWidth=2;g.beginPath();
+  for(let x=0;x<=1000;x+=4){if(x===0)g.moveTo(x,sag(x));else g.lineTo(x,sag(x))}
+  g.stroke();
+  for(let i=0;i<23;i++){
+   const x=i*47+row*19,y=sag(x);
+   if(row){g.fillStyle=['#ed917c','#f8d273','#78b8ad','#c69cc7'][i%4];
+    g.beginPath();g.moveTo(x-8,y);g.lineTo(x+8,y);g.lineTo(x+2,y+17);g.fill();
+   }else{g.shadowColor='#fff1a1';g.shadowBlur=12;oval(x,y+5,4,6,'#fff1ae');g.shadowBlur=0}
+  }
+ }
+ for(let i=0;i<120;i++){
+  const x=(i*173)%1000,y=415+(i*31)%104,size=2+i%4;
+  g.fillStyle='#749c73';g.fillRect(x,y,2,size*3);
+  for(let n=0;n<5;n++){const a=n*Math.PI*2/5;oval(x+Math.cos(a)*size,y+Math.sin(a)*size,size,size,['#fff3c9','#efa1b3','#c6b2df'][i%3])}
+  oval(x,y,size*.72,size*.72,'#e7aa51');
+ }
+ document.documentElement.style.setProperty('--festival','url('+canvas.toDataURL()+')');
+}
+decorate();
+const people=[
+ ['🧑🏻‍🦱','Lena','Germany','German','July 18th','We wait until the birthday to say “Happy birthday.”','Because some people think saying it early brings bad luck.','Alles Gute zum Geburtstag!','de-DE',52.9,21.7],
+ ['👦🏻','Hajun','South Korea','Korean','July 15th','We eat seaweed soup.','Mothers eat it after they have a baby, so it reminds us of our moms.','생일 축하해!','ko-KR',85.5,29.5],
+ ['👧🏻','Mei','China','Chinese','August 8th','We eat long noodles.','Because long noodles mean a long life.','生日快乐!','zh-CN',79,30],
+ ['👦🏽','Diego','Mexico','Spanish','September 21st','We hit a piñata.','To break it open so the candy falls out.','¡Feliz cumpleaños!','es-MX',21.7,37],
+ ['🧑🏽‍🦱','Lucas','Brazil','Portuguese','October 10th','Some people gently pull the birthday person’s ear.','They do it once for each year of the person’s life.','Feliz aniversário!','pt-BR',35.5,55.5]
+];
+const states=people.map(()=>({step:0,heard:false,spoken:[]}));
+const $=q=>document.querySelector(q),app=$('#app');
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let current=-1,session=null,voice=null;
+const letter=i=>'ABCDE'[i];
+function btn(parent,label,fn,style=''){
+ const b=document.createElement('button');b.textContent=label;b.className=style;b.onclick=fn;parent.append(b);return b;
+}
+function silence(){
+ voice=null;window.speechSynthesis?.cancel();$('.talk')?.classList.remove('talk');
+}
+function stopMic(){
+ const old=session;session=null;if(old)old.abort();
+}
+let activeRecording=null;
+function clearRecording(){
+ const active=activeRecording;
+ activeRecording=null;
+ if(!active)return;
+ if(active.recorder?.state==="recording")active.recorder.stop();
+ active.stream?.getTracks().forEach(track=>track.stop());
+}
+function clean(){stopMic();clearRecording();silence()}
+function hint(text){if($('#hint'))$('#hint').textContent=text}
+function say(text,lang){
+ silence();
+ if(!window.speechSynthesis){hint('음성을 사용할 수 없어요. 말풍선의 문장을 읽어 주세요.');return}
+ const u=new SpeechSynthesisUtterance(text);voice=u;u.lang=lang;u.rate=.86;
+ u.onstart=()=>{if(voice===u)$('.actor')?.classList.add('talk')};
+ u.onend=()=>{if(voice===u)$('.actor')?.classList.remove('talk')};
+ u.onerror=()=>{if(voice===u){$('.actor')?.classList.remove('talk');hint('음성 재생을 확인해 주세요.')}};
+ speechSynthesis.speak(u);
+}
+function microphone(parent,s,k,lang){
+ const output=document.createElement('output');parent.append(output);
+ output.textContent=s.spoken[k]||'말한 문장이 여기에 표시돼요.';
+ const playback=document.createElement('audio');
+ playback.controls=true;playback.hidden=true;
+ playback.setAttribute('aria-label','내 녹음 재생');
+ let recordingUrl='';
+ const resetAttempt=()=>{
+  s.spoken[k]='';
+  output.textContent='말한 문장이 여기에 표시돼요.';
+  if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+  recordingUrl='';playback.removeAttribute('src');playback.hidden=true;
+ };
+ if(navigator.mediaDevices?.getUserMedia && window.MediaRecorder){
+  const record=btn(parent,'⏺ 내 목소리 녹음',async()=>{
+   if(activeRecording?.recorder?.state==='recording'){activeRecording.recorder.stop();return}
+   if(activeRecording||session)return;
+   silence();
+   resetAttempt();
+   const active={};
+   activeRecording=active;
+   record.disabled=true;
+   try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(activeRecording!==active){stream.getTracks().forEach(t=>t.stop());return}
+    active.stream=stream;
+    const recorder=new MediaRecorder(stream);
+    active.recorder=recorder;
+    const chunks=[];
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    recorder.onstop=()=>{
+     stream.getTracks().forEach(t=>t.stop());
+     if(activeRecording!==active)return;
+     activeRecording=null;
+     record.textContent='⏺ 다시 녹음';
+     if(!chunks.length){hint('녹음된 소리가 없어요. 다시 시도해 주세요.');return}
+     recordingUrl=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType}));
+     playback.src=recordingUrl;playback.hidden=false;
+     hint('재생 버튼으로 내 목소리를 들어 보세요.');
+    };
+    recorder.onerror=()=>{clearRecording();record.textContent='⏺ 다시 녹음';hint('녹음에 실패했어요.')};
+    recorder.start();
+    record.textContent='■ 녹음 마치기';
+    hint('녹음 중이에요. 말을 마치면 정지 버튼을 누르세요.');
+   }catch{
+    if(activeRecording===active){clearRecording();hint('녹음하려면 마이크 권한을 허용해 주세요.')}
+   }finally{record.disabled=false}
+  },'mic');
+  parent.append(playback);
+  const observer=new MutationObserver(()=>{
+   if(parent.isConnected)return;
+   observer.disconnect();
+   if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+  });
+  observer.observe(app,{childList:true});
+ }
+ if(!Recognition){hint('이 브라우저에서는 음성 인식을 사용할 수 없어요. 소리 내어 말한 뒤 아래 버튼으로 진행하세요.');return}
+ const idle=()=>s.spoken[k]?'🎙 다시 말하기':'🎙 말하기 시작';
+ const b=btn(parent,idle(),()=>{
+ if(session){session.stop();return}
+ if(activeRecording)return;
+ resetAttempt();silence();const r=new Recognition();session=r;
+ r.lang=lang;r.interimResults=true;r.continuous=false;
+ let failed=false,received=false;
+ r.onresult=e=>{
+ if(session!==r)return;
+ const parts=Array.from(e.results);
+ output.textContent=parts.map(x=>x[0].transcript).join(' ');
+ if(parts.every(x=>x.isFinal)){s.spoken[k]=output.textContent;received=true}
+ };
+ r.onerror=e=>{
+ if(session!==r)return;failed=true;
+ hint(e.error==='not-allowed'?'마이크 권한을 확인해 주세요. 직접 말한 뒤 계속 진행해도 돼요.': '음성을 인식하지 못했어요. 다시 말해 주세요.');
+ };
+ r.onend=()=>{
+ if(session!==r)return;session=null;b.textContent=idle();
+ output.textContent=s.spoken[k]||'아직 인식된 문장이 없어요.';
+ if(!failed)hint(received?'인식된 문장을 확인하고 계속 진행하세요.':'문장이 들리지 않았어요. 다시 시도해 주세요.');
+ };
+ try{r.start();b.textContent='■ 말하기 마치기';hint('마이크가 듣고 있어요…')}
+ catch{session=null;hint('마이크를 시작할 수 없어요. 브라우저 권한을 확인해 주세요.')}
+ },'mic');
+}
+function home(showFinal=true){
+ clean();current=-1;const done=states.filter(s=>s.step===6).length;
+ $('#count').textContent=done+' / 5';
+ app.innerHTML='<h2>캠프 참가자</h2><p>얼굴 카드를 눌러 첫 인터뷰를 시작하세요.</p><div class="stage cards"></div><section><h2>캠프 생일 지도</h2><p id="status"></p><div class="map"><svg viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true"><path fill="#9bc49e" d="M8 25L48 13 83 18 126 28 100 52 84 62 78 79 99 96 82 88 57 70 42 52 25 47ZM96 92L120 97 145 109 131 136 111 162 103 140ZM128 10L155 6 146 27 133 31ZM167 43L185 22 216 20 245 10 309 16 353 33 320 57 300 61 286 81 270 68 257 91 240 69 222 62 206 48 187 54ZM164 58L191 50 213 66 226 84 202 123 185 128 177 101 158 79ZM291 117L319 108 336 124 328 140 296 137Z"/></svg></div><div id="invites"></div></section>';
+ $('#status').textContent=done===5?'🎉 다섯 친구의 생일 지도가 완성됐어요!':'인터뷰를 마치면 친구의 초대장이 도착해요.';
+ people.forEach(([face,name,country,,date],i)=>{
+ const open=()=>{current=i;render()};
+ const b=btn($('.cards'),'',open,'card');b.innerHTML='<span class="face f'+i+'"></span>'+letter(i);b.setAttribute('aria-label','참가자 '+letter(i));
+ if(states[i].step!==6)return;
+ const pin=document.createElement('b');pin.className='pin';pin.textContent=letter(i);
+ pin.style.left=people[i][9]+'%';pin.style.top=people[i][10]+'%';$('.map').append(pin);
+ btn($('#invites'),letter(i)+' · '+name+' · '+country+' · '+date,open);
+ });
+ if(done>0)btn(app,'대화 복습 · 내 말하기 리포트',speakingReport,'primary');
+ if(showFinal && done===people.length)speakingReport();
+}
+function speakingReport(){
+ clean();current=-1;
+ const completed=states.filter(state=>state.step===6).length;
+ const recognized=states.reduce((sum,state)=>sum+state.spoken.filter(Boolean).length,0);
+ app.innerHTML='<h2>대화 복습 · 내 말하기 리포트</h2><div class="panel" id="speaking-stats"></div><div id="dialogues"></div>';
+ $('#speaking-stats').textContent='완료한 인터뷰 '+completed+' / '+people.length+'명 · 인식된 발화 '+recognized+'개';
+ btn(app,'‹ 캠프로',()=>{
+  home(false);
+ });
+ people.forEach((person,i)=>{
+  if(states[i].step!==6)return;
+  const [,name,country,language,date,custom,reason,greeting,lang]=person;
+  const details=document.createElement('details');
+  const title=document.createElement('summary');
+  title.textContent=name+' · '+country;
+  details.append(title);
+  const exchanges=[
+   ['When is your birthday?','It’s on '+date+'.','en-US',0],
+   ['What do people do on birthdays in your country?',custom,'en-US',1],
+   [country==='China'?'Why do you eat long noodles?':'Why do they do that?',reason,'en-US',2],
+   ['How do you say “Happy birthday” in '+language+'?',greeting,lang,4]
+  ];
+  exchanges.forEach(([question,answer,locale,step])=>{
+   const row=document.createElement('div');
+   row.className='panel';
+   for(const [text,code] of [[question,'en-US'],[answer,locale]]){
+    const line=document.createElement('p');
+    line.textContent=text;line.lang=code;row.append(line);
+   }
+   const spoken=states[i].spoken[step];
+   if(spoken){
+    const line=document.createElement('p');
+    line.textContent='내가 말한 문장: '+spoken;row.append(line);
+   }
+   btn(row,'▶ 답변 듣기',()=>say(answer,locale));
+   details.append(row);
+  });
+  $('#dialogues').append(details);
+ });
+}
+function render(){
+ clean();const i=current,s=states[i],k=s.step;
+ const [face,name,country,language,date,custom,reason,greeting,lang]=people[i];
+ const answers=['It’s on '+date+'.',custom,reason];
+ const lines=['When is your birthday?','What do people do on birthdays in your country?',country==='China'?'Why do you eat long noodles?':'Why do they do that?','I think it’s ___ because ___.','How do you say “Happy birthday” in '+language+'?',(lang==='zh-CN'?'Shēngrì kuàilè':greeting.replace(/[!！.]$/,''))+', '+name+'!'];
+ const shown=greeting+(lang==='zh-CN'?' (Shēngrì kuàilè!)':'');
+ app.innerHTML='<nav></nav><div class="stage"><b id="who"></b><span class="face actor"></span><div class="bubble"></div></div><section id="task"></section><details open><summary>📒 탐정 노트</summary><div id="notes"></div></details>';
+ btn($('nav'),'‹ 캠프로',home);$('#who').textContent=k<4?'참가자 '+letter(i):name+' · '+country;$('.actor').classList.add('f'+i);
+ const task=$('#task'),bubble=$('.bubble');
+ const next=()=>{s.step++;s.heard=false;if(s.step===6)home();else render()};
+ answers.forEach((a,j)=>{if(k>j||(k===j&&s.heard)){const p=document.createElement('p');p.textContent=['💌 초대장 날짜','🔎 풍습','💡 이유'][j]+' · '+a;$('#notes').append(p)}});
+ if(!$('#notes').children.length)$('#notes').textContent='첫 답변을 들으면 날짜가 기록돼요.';
+ if(k===6){bubble.textContent=shown;task.textContent='💌 '+name+' · '+date;btn(task,'지도 보기',home);return}
+ task.innerHTML='<small id="instruction"></small><blockquote></blockquote><div class="panel" id="practice"></div><p id="hint" role="status"></p>';
+ $('#instruction').textContent=k===3?'풍습과 이유를 넣어 추리한 뒤 나라를 선택하세요.':k===5?'친구의 언어로 생일을 축하해 주세요.':'질문을 영어로 말한 뒤 답변을 들어 보세요.';
+ $('blockquote').textContent=lines[k];microphone($('#practice'),s,k,k===5?lang:'en-US');
+ if(k===3){
+ bubble.textContent='풍습과 이유를 떠올려 보세요!';
+ [...people].sort((a,b)=>a[2].localeCompare(b[2])).forEach(p=>btn(task,p[2],()=>{if(p[2]===country)next();else hint('단서를 다시 읽고 다른 나라를 골라 보세요.')}));
+ }else if(k===5){
+ bubble.textContent=shown;btn(task,'▶ 축하 표현 듣기',()=>{render();say(greeting,lang)});
+ btn(task,'축하했어요 · 초대장 받기',next,'primary');
+ }else{
+ const answer=k===4?greeting:answers[k];
+ bubble.textContent=s.heard?(k===4?'We say “'+shown+'”':answer):'질문을 기다리고 있어요…';
+ btn(task,s.heard?'↻ 다시 듣기':'▶ 답변 듣기',()=>{s.heard=true;render();say(answer,k===4?lang:'en-US')},'primary');
+ if(s.heard)btn(task,k===2?'나라 추리하기':k===4?'직접 축하하기':'다음 질문',next);
+ }
+}
+window.addEventListener('pagehide',clean);
+window.addEventListener('lessonpause',()=>{
+ const wasRecording=Boolean(activeRecording||session);
+ clean();
+ app.querySelectorAll('audio').forEach(audio=>audio.pause());
+ if(wasRecording && current!==-1)render();
+});
+home();
+window.lessonMetrics=()=>{
+ const count=states.filter(s=>s.step===6).length;
+ return count?{interviews_completed:count}:{};
+};
+</script></html>
