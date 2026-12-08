@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday Around the World - Grammar Lesson</title>
+<style>
+:root{--bg:#fffaf0;--line:#eadfcc;--main:#e8912d;--soft:#fff3d6;--ok:#d4f3d4;--no:#f8d3d3;--ink:#333}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);margin:0;padding:16px;color:var(--ink);line-height:1.55}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.12rem;margin:18px 0 8px}
+h3{font-size:1rem;margin:0 0 6px}
+.sub{color:#777;margin:0 0 14px}
+.top,.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px}
+.top{border-bottom:2px solid var(--line);padding-bottom:10px}
+.top-tab,.tab{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;font-size:.95rem;font-weight:650}
+.top-tab{flex:1;min-width:130px}
+.top-tab.active,.tab.active{background:var(--main);color:#fff;border-color:var(--main)}
+.view{display:none}.view.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.note{background:var(--soft);border-radius:9px;padding:10px 12px;margin:9px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;font-size:.93rem}
+th{background:var(--soft)}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 9px;font-size:.82rem;margin:2px}
+.btn{font-size:1rem;padding:10px 16px;border:0;border-radius:10px;background:var(--main);color:#fff;cursor:pointer;margin:7px 6px 0 0}
+.btn.light{background:#fff;color:#555;border:1px solid #ccc}
+.opt{display:inline-block;margin:4px 5px 3px 0;padding:8px 13px;border:1px solid #d9b26f;border-radius:8px;background:#fff;cursor:pointer;font-size:1rem}
+.opt.sel{background:var(--soft);border-color:var(--main)}
+.opt.ok{background:var(--ok)}.opt.no{background:var(--no)}
+.reply,.muted{color:#777;font-size:.92rem}
+.fb{margin-top:7px;font-size:.92rem}
+input[type=text]{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:1rem;font-family:inherit}
+input.ok{background:var(--ok)}input.no{background:var(--no)}
+.score{font-size:1.1rem;font-weight:bold;margin-top:12px}
+.video{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#222}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+a{color:#a45d0b}
+@media(max-width:520px){body{padding:12px}.top-tab{font-size:.88rem;padding:9px 7px}}
+</style>
+
+<style>
+:root{--bg:#fffaf2;--line:#f0e2dc;--main:#a94d6e;--blue:#a94d6e;--soft:#fff0f4;--ink:#70564e}
+html{background:#fffaf2;color:#70564e;font:16px/1.55 "Pretendard","Noto Sans KR",Arial,sans-serif}
+body{background-color:#fffaf2;color:#70564e;font-family:"Pretendard","Noto Sans KR",Arial,sans-serif}
+button,input,select,textarea{font-family:inherit}
+button,.btn,.tab,.top-tab{border-radius:13px}
+:focus-visible{outline:3px solid #a94d6e;outline-offset:2px}
+.card,.panel,.review{border-color:#f0e2dc;border-radius:22px;box-shadow:0 8px 24px #70564e17}
+header{background:linear-gradient(120deg,#ffe4eb,#fff0d9);color:#70564e;border-radius:25px;box-shadow:0 8px 24px #70564e17}
+.wrap>h1{background:linear-gradient(120deg,#ffe4eb,#fff0d9);border-radius:25px;padding:18px 22px}
+.btn.light,.top-tab,.tab,.opt{border-color:#f0e2dc;color:#70564e}
+.top-tab.active,.tab.active{color:white}.opt.sel{border-color:#a94d6e}a{color:#a94d6e}
+</style>
+<style>
+:root{--accent:#684a9a;--tint:#f3edff;--line:#e2d7f4;--main:var(--accent);--rose:var(--accent);--blue:var(--accent);--soft:var(--tint);--pink2:var(--tint)}
+html,body{font:16px/1.6 "Pretendard","Noto Sans KR",Arial,sans-serif;color:#433b39}
+body{background:#fffaf2}
+header,.wrap>h1{background:linear-gradient(115deg,var(--tint),#fff9ee);color:#433b39;border:1px solid var(--line);border-radius:24px}
+header h1,.wrap>h1{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.25;color:var(--accent)}
+.card,.panel,.review,article#app{border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px #70564e17}
+button,input,select,textarea{font-family:inherit}
+button,.btn,.tab,.top-tab{border-radius:13px}
+button.primary,.tab.active,.top-tab.active,#count{background:var(--accent);border-color:var(--accent);color:#fff}
+button.secondary,.mic,.btn:not(.primary):not(.green):not(.yellow):not(.danger):not(.gray),.opt.sel{background:var(--tint);color:var(--accent);border-color:var(--line)}
+summary{color:var(--accent);font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎂 Happy Birthday Around the World</h1>
+  <p class="sub">Lesson 5 · Grade 1 Middle School · Grammar Lesson + Quiz</p>
+
+  <div class="top">
+    <button class="top-tab active" id="top1" onclick="switchView(1)">📘 Grammar Explanation</button>
+    <button class="top-tab" id="top2" onclick="switchView(2)">▶️ Video Lesson</button>
+    <button class="top-tab" id="top3" onclick="switchView(3)">✏️ Grammar Quiz</button>
+    <button class="top-tab" id="top4" onclick="switchView(4)">📊 My Results</button>
+  </div>
+
+  <section class="view active" id="view1">
+    <div class="card">
+      <span class="pill">Today's grammar</span>
+      <h2>1. Wh-Questions</h2>
+      <p>Wh-questions are questions that ask for <b>specific information</b>. The question word tells us what information we need.</p>
+      <table>
+        <tr><th>Question word</th><th>What it asks</th><th>Example</th></tr>
+        <tr><td><b>Who</b></td><td>사람 (person)</td><td>Who is at the party?</td></tr>
+        <tr><td><b>What</b></td><td>사물·내용 (thing)</td><td>What do you eat?</td></tr>
+        <tr><td><b>Where</b></td><td>장소 (place)</td><td>Where is the party?</td></tr>
+        <tr><td><b>When</b></td><td>시간·날짜 (time)</td><td>When is your birthday?</td></tr>
+        <tr><td><b>Why</b></td><td>이유 (reason)</td><td>Why do you eat seaweed soup?</td></tr>
+        <tr><td><b>How</b></td><td>방법·상태·정도 (manner/condition/degree)</td><td>How old are you?</td></tr>
+      </table>
+      <div class="note"><b>Remember!</b> 답변에 날짜가 나오면 <b>When</b>, 장소가 나오면 <b>Where</b>, Because로 이유를 설명하면 <b>Why</b>를 사용해요.</div>
+    </div>
+
+    <div class="card">
+      <h2>2. Wh-Question Sentence Structure</h2>
+      <p>일반동사가 있는 현재시제 질문은 보통 다음 순서로 만듭니다.</p>
+      <div class="note"><b>Wh-word + do/does + subject + base verb + ...?</b></div>
+      <p><b>Examples</b></p>
+      <ul>
+        <li>What <b>do</b> you <b>eat</b> on your birthday?</li>
+        <li>Why <b>does</b> he <b>like</b> birthday cake?</li>
+      </ul>
+      <p>be동사(am/is/are)가 쓰인 문장은 <b>Wh-word + be verb + subject ...?</b> 순서예요.</p>
+      <ul>
+        <li>When <b>is</b> your birthday?</li>
+        <li>Who <b>is</b> at the party?</li>
+      </ul>
+      <div class="note"><b>주의:</b> do/does 뒤의 일반동사는 항상 동사원형을 사용해요. 예: Does he <u>eat</u>? (Does he eats? ❌)</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Ordinal Numbers (서수)</h2>
+      <p>Ordinal numbers tell us the <b>order or position</b> of something. 날짜를 말할 때도 서수를 사용해요.</p>
+      <table>
+        <tr><th>Number</th><th>Ordinal</th><th>Number</th><th>Ordinal</th></tr>
+        <tr><td>1</td><td>1st (first)</td><td>4</td><td>4th (fourth)</td></tr>
+        <tr><td>2</td><td>2nd (second)</td><td>5</td><td>5th (fifth)</td></tr>
+        <tr><td>3</td><td>3rd (third)</td><td>8</td><td>8th (eighth)</td></tr>
+        <tr><td>9</td><td>9th (ninth)</td><td>12</td><td>12th (twelfth)</td></tr>
+        <tr><td>21</td><td>21st (twenty-first)</td><td>30</td><td>30th (thirtieth)</td></tr>
+      </table>
+      <ul>
+        <li>대부분의 숫자는 <b>-th</b>를 붙여요: 4 → 4th, 7 → 7th</li>
+        <li>1, 2, 3은 예외예요: 1st, 2nd, 3rd</li>
+        <li>11, 12, 13은 끝자리와 관계없이 <b>-th</b>를 써요: 11th, 12th, 13th</li>
+        <li>그 외에는 마지막 숫자를 확인해요: 21st, 22nd, 23rd, 24th</li>
+      </ul>
+      <div class="note"><b>Birthday example:</b> My birthday is on May <b>3rd</b>. / Her birthday is on June <b>12th</b>.</div>
+    </div>
+    <button class="btn" onclick="switchView(2)">Go to Video Lesson ▶</button>
+  </section>
+
+  <section class="view" id="view2">
+    <div class="card">
+      <h2>Watch a short grammar video</h2>
+      <p>서수(Ordinal Numbers)의 형태와 날짜 표현을 짧게 복습해 봅시다.</p>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/3qYWC5tyleQ" title="Ordinal Numbers in English - English Grammar Lesson" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="muted">Video: “Ordinal Numbers in English | English Grammar Lesson” · 약 2분 51초</p>
+      <p><a href="https://www.youtube.com/watch?v=3qYWC5tyleQ" target="_blank" rel="noopener">Open this video on YouTube</a></p>
+    </div>
+    <div class="card">
+      <h3>Wh-Questions video (추가 복습)</h3>
+      <p>Who, What, Where, When, Why, How의 쓰임을 예문으로 확인할 수 있어요.</p>
+      <p><a href="https://www.youtube.com/watch?v=ICI8Slw986A" target="_blank" rel="noopener">Watch: WH-Questions in English Grammar</a></p>
+      <p class="muted">영상 길이는 YouTube에서 확인해 주세요.</p>
+    </div>
+    <div class="note"><b>While watching:</b> 날짜를 묻는 단어와 서수의 예외 규칙을 하나씩 찾아보세요.</div>
+    <button class="btn" onclick="switchView(3)">Start Grammar Quiz ▶</button>
+  </section>
+
+  <section class="view" id="view3">
+    <p class="muted">개념을 확인한 뒤 정답을 선택하거나 문장을 완성하세요. 각 영역의 답안을 제출하면 바로 해설을 확인할 수 있습니다.</p>
+    <div class="tabs" id="gTabs"></div>
+    <div id="gContent"></div>
+  </section>
+
+  <section class="view" id="view4">
+    <div class="card">
+      <h2>📊 My Results</h2>
+      <div id="gTotal" class="score"></div>
+      <table id="gSummary"></table>
+      <fieldset class="note"><legend>자기 점검 체크리스트</legend>
+        <label><input type="checkbox"> 문장 첫 글자와 월 이름을 대문자로 썼어요.</label><br>
+        <label><input type="checkbox"> 질문 끝에 물음표를 붙였어요.</label><br>
+        <label><input type="checkbox"> 의문사를 질문 맨 앞에 놓았어요.</label><br>
+        <label><input type="checkbox"> 날짜에 알맞은 서수 표현을 썼어요.</label>
+      </fieldset>
+      <p class="muted">퀴즈를 완료하면 영역별 점수와 정답률이 여기에 표시됩니다.</p>
+      <button class="btn light" onclick="switchView(3)">Back to Quiz</button>
+    </div>
+  </section>
+</div>
+
+<script>
+function switchView(n){
+  for(let i=1;i<=4;i++){
+    document.getElementById("view"+i).classList.toggle("active",i===n);
+    document.getElementById("top"+i).classList.toggle("active",i===n);
+  }
+  window.scrollTo(0,0);
+}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function norm(t){return String(t).toLowerCase().replace(/[^\w\s']/g,"").split(/\s+/).filter(Boolean).join(" ");}
+
+const SECTIONS=[
+ {id:"wh",title:"1. Wh-words",type:"choice",intro:"Read the answer and choose the best question word.",items:[
+  {q:"___ is your birthday?",reply:"It's on July 15th.",options:["When","Why","Who","What"],answer:"When",hint:"날짜와 시간을 물을 때는 When을 사용해요."},
+  {q:"___ do you eat seaweed soup?",reply:"Because it reminds us of our moms.",options:["What","Why","Where","When"],answer:"Why",hint:"이유를 묻고 대답이 Because로 시작하므로 Why예요."},
+  {q:"___ do you eat on your birthday?",reply:"I eat cake.",options:["Who","Why","What","How"],answer:"What",hint:"먹는 음식이나 사물을 물을 때는 What을 사용해요."},
+  {q:"___ is at the party?",reply:"My friends are.",options:["Who","Where","When","Why"],answer:"Who",hint:"사람을 물을 때는 Who를 사용해요."},
+  {q:"___ do you celebrate your birthday?",reply:"At home.",options:["When","Where","Who","Why"],answer:"Where",hint:"장소를 물을 때는 Where를 사용해요."},
+  {q:"___ old are you?",reply:"I'm thirteen.",options:["How","What","Who","Why"],answer:"How",hint:"나이는 How old로 물어요."}
+ ]},
+ {id:"ord",title:"2. Ordinal numbers",type:"choice",intro:"Choose the correct ordinal number for each date.",items:[
+  {q:"My birthday is on May ___ (3).",options:["3th","3rd","3nd"],answer:"3rd",hint:"1st, 2nd, 3rd는 불규칙 형태예요."},
+  {q:"My birthday is on June ___ (12).",options:["12th","12nd","12rd"],answer:"12th",hint:"11, 12, 13은 모두 th를 사용해요."},
+  {q:"My birthday is on March ___ (21).",options:["21th","21st","21rd"],answer:"21st",hint:"11이 아닌 21은 끝자리가 1이므로 st를 사용해요."},
+  {q:"My birthday is on August ___ (2).",options:["2nd","2th","2rd"],answer:"2nd",hint:"2는 second이므로 2nd예요."},
+  {q:"My birthday is on October ___ (30).",options:["30st","30th","30nd"],answer:"30th",hint:"30은 th를 붙여요."}
+ ]},
+ {id:"order",title:"3. Word order",type:"text",intro:"Put the words in the correct order. Type the full sentence.",items:[
+  {words:["noodles","do","Why","eat","you","long"],answer:"Why do you eat long noodles?",hint:"Wh-word + do + subject + base verb 순서예요."},
+  {words:["is","When","birthday","your"],answer:"When is your birthday?",hint:"be동사가 있는 질문은 Wh-word + be + subject 순서예요."},
+  {words:["you","eat","do","seaweed","Why","soup"],answer:"Why do you eat seaweed soup?",hint:"Why 다음에 do you가 오고, 일반동사는 eat처럼 원형을 써요."},
+  {words:["birthday","is","My","on","May","3rd"],answer:"My birthday is on May 3rd.",hint:"평서문은 주어 + 동사 순서이며 날짜에는 서수를 사용해요."},
+  {words:["do","What","on","you","eat","your","birthday"],answer:"What do you eat on your birthday?",hint:"What do you eat ...? 순서로 배열해요."}
+ ]},
+ {id:"error",title:"4. Find the error",type:"choice",intro:"Choose the grammatically correct sentence.",items:[
+  {q:"Which sentence is correct?",options:["Where you live?","Where do you live?","Where does you live?"],answer:"Where do you live?",hint:"주어가 you일 때 일반동사 질문에는 do를 사용해요."},
+  {q:"Which sentence is correct?",options:["When is your birthday?","When your birthday is?","When does your birthday?"],answer:"When is your birthday?",hint:"be동사 is가 주어 your birthday 앞에 와야 해요."},
+  {q:"Which date is written correctly?",options:["July 11st","July 11th","July 11rd"],answer:"July 11th",hint:"11, 12, 13은 예외적으로 th를 사용해요."},
+  {q:"Which sentence is correct?",options:["Why does he eats cake?","Why do he eat cake?","Why does he eat cake?"],answer:"Why does he eat cake?",hint:"he와 함께 does를 쓰고, does 뒤에는 동사원형 eat을 써요."},
+  {q:"Which date is written correctly?",options:["March 23th","March 23rd","March 23st"],answer:"March 23rd",hint:"끝자리가 3인 23은 rd를 사용해요."}
+ ]}
+];
+function formatFeedback(value, expected) {
+ const text=value.trim(), checks=[];
+ const capitals=expected.match(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b/g)||[];
+ checks.push(["대문자", /^[A-Z]/.test(text) && capitals.every(month=>text.split(/\W+/).includes(month))]);
+ if(expected.endsWith("?")){
+  checks.push(["문장 끝 물음표", text.endsWith("?")]);
+  const opener=expected.split(" ")[0];
+  checks.push(["의문사 위치", text.split(/\W+/)[0].toLowerCase()===opener.toLowerCase()]);
+ }
+ const ordinal=expected.match(/\b\d+(?:st|nd|rd|th)\b/i);
+ if(ordinal)checks.push(["서수 "+ordinal[0],text.split(/\W+/).includes(ordinal[0])]);
+ return '<div class="note">형식 점검 · '+checks.map(([label,ok])=>(ok?'✅ ':'⚠️ ')+esc(label)).join(' · ')+'</div>';
+}
+
+const gState={};SECTIONS.forEach(s=>gState[s.id]={ans:[],checked:false,score:0});
+let gCurrent=0;
+function gRender(){
+ const tabs=document.getElementById("gTabs");
+ tabs.innerHTML=SECTIONS.map((s,i)=>`<button class="tab ${i===gCurrent?"active":""}" onclick="gGoTab(${i})">${esc(s.title)}</button>`).join("");
+ const s=SECTIONS[gCurrent],st=gState[s.id];let html=`<p>${esc(s.intro)}</p>`;
+ s.items.forEach((it,i)=>{
+  html+=`<div class="card"><b>${i+1}. ${s.type==="choice"?esc(it.q):""}</b>`;
+  if(it.reply)html+=`<div class="reply">↳ ${esc(it.reply)}</div>`;
+  if(s.type==="choice"){
+   html+="<div>";
+   it.options.forEach(opt=>{
+    let cls="opt";
+    if(st.checked){if(opt===it.answer)cls+=" ok";else if(opt===st.ans[i])cls+=" no";}
+    else if(st.ans[i]===opt)cls+=" sel";
+    html+=`<button class="${cls}" onclick="gPick(${i},'${opt.replace(/'/g,"\\'")}')">${esc(opt)}</button>`;
+   });
+   html+="</div>";
+  }else{
+   html+=`<div class="muted">${it.words.map(esc).join(" / ")}</div>`;
+   let val=st.ans[i]||"",cls=st.checked?(norm(val)===norm(it.answer)?"ok":"no"):"";
+   html+=`<input type="text" class="${cls}" value="${esc(val)}" placeholder="Type the sentence here" ${st.checked?"disabled":""} oninput="gState['${s.id}'].ans[${i}]=this.value">`;
+  }
+  if(st.checked){
+   const user=st.ans[i],ok=user&&norm(user)===norm(it.answer);
+   if(!user)html+=`<div class="fb">⚠️ Not answered. Answer: <b>${esc(it.answer)}</b></div>`;
+   else if(ok)html+=`<div class="fb">✅ Correct!</div>`;
+   else html+=`<div class="fb">❌ Correct answer: <b>${esc(it.answer)}</b><br>💡 ${esc(it.hint||"문법 규칙을 다시 확인해 보세요.")}</div>`;
+   if(s.type==="text" && user?.trim())html+=formatFeedback(user,it.answer);
+  }
+  html+="</div>";
+ });
+ if(!st.checked)html+='<button class="btn" onclick="gCheck()">Check answers</button>';
+ else{
+  html+=`<div class="score">Score: ${st.score} / ${s.items.length}</div>`;
+  html+='<button class="btn light" onclick="gRetry()">Try again</button>';
+  if(gCurrent<SECTIONS.length-1)html+=`<button class="btn" onclick="gGoTab(${gCurrent+1})">Next quiz ▶</button>`;
+  else html+='<button class="btn" onclick="switchView(4)">See my results ▶</button>';
+ }
+ document.getElementById("gContent").innerHTML=html;gRenderSummary();
+}
+function gRenderSummary(){
+ let total=0,count=0,rows="<tr><th>Quiz</th><th>Score</th><th>Accuracy</th></tr>";
+ SECTIONS.forEach(s=>{let st=gState[s.id];if(st.checked){total+=st.score;count+=s.items.length;rows+=`<tr><td>${esc(s.title)}</td><td>${st.score} / ${s.items.length}</td><td>${Math.round(st.score/s.items.length*100)}%</td></tr>`;}else rows+=`<tr><td>${esc(s.title)}</td><td>-</td><td>-</td></tr>`;});
+ document.getElementById("gSummary").innerHTML=rows;
+ document.getElementById("gTotal").textContent=count?`Total: ${total} / ${count} (${Math.round(total/count*100)}%)`:"Total: not started yet";
+}
+function gGoTab(i){gCurrent=i;gRender();}
+function gPick(i,opt){let st=gState[SECTIONS[gCurrent].id];if(st.checked)return;st.ans[i]=opt;gRender();}
+function gCheck(){let s=SECTIONS[gCurrent],st=gState[s.id],score=0;s.items.forEach((it,i)=>{let u=st.ans[i];if(s.type==="choice"?u===it.answer:(u&&norm(u)===norm(it.answer)))score++;});st.score=score;st.checked=true;submittedSections[s.id]={score,total:s.items.length};gRender();}
+function gRetry(){gState[SECTIONS[gCurrent].id]={ans:[],checked:false,score:0};gRender();}
+gRender();
+const submittedSections={};
+window.lessonMetrics=()=>{
+ const result={score:0,total:0};
+ for(const [id,entry] of Object.entries(submittedSections)){
+  result.score+=entry.score;result.total+=entry.total;
+  result[id+"_score"]=entry.score;result[id+"_total"]=entry.total;
+ }
+ return result.total?result:{};
+};
+</script>
+</body>
+</html>
