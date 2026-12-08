@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday English</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf2;color:#70564e;font:1rem/1.6 "Pretendard","Noto Sans KR",Arial,sans-serif}
+.shell{width:min(1320px,calc(100% - 24px));margin:12px auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
+aside.sidebar{background:white;border:1px solid #f0e2dc;border-radius:22px;padding:14px;box-shadow:0 8px 24px #70564e17}
+header{margin-bottom:14px}
+@media(max-width:720px){
+.shell{grid-template-columns:minmax(0,1fr)}
+#menu{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+}
+header{padding:16px 22px;border-radius:24px;background:linear-gradient(120deg,#ffe4eb,#fff0d9);box-shadow:0 8px 24px #70564e17}
+h1,h2,h3,p{margin:.25em 0 .55em}
+#menu{display:grid;gap:7px}
+#menu button{text-align:left}
+#student-label{overflow-wrap:anywhere}
+form{display:grid;gap:9px;max-width:390px}
+input{font:inherit;width:100%;padding:9px 12px;border:1px solid #e7c6cf;border-radius:12px}
+label{font-weight:700}
+button:disabled{opacity:.55;cursor:default}
+.status{font-size:.9rem;color:#895167}
+#logout{margin-top:10px}
+button{font:inherit;font-weight:700;min-height:44px;padding:7px 13px;color:#70564e;background:#fff;border:1px solid #ebdad2;border-radius:13px;cursor:pointer}
+button[aria-current=page],button.primary{background:#a94d6e;color:white}
+button:focus-visible{outline:3px solid #8b3960;outline-offset:2px}
+.card{padding:clamp(16px,4vw,32px);background:white;border:1px solid #f0e2dc;border-radius:22px;box-shadow:0 8px 24px #70564e17}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
+.tiles button{text-align:left;background:#fff0f4}
+iframe{display:block;width:100%;height:clamp(540px,75vh,980px);border:0;border-radius:15px;background:white}
+#lessons{min-width:0}
+[hidden]{display:none!important}
+li{margin-block:.3em}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <h2>🎁 학습 메뉴</h2>
+  <p id="student-label">로그인 후 활동을 선택하세요.</p>
+  <nav id="menu" aria-label="학습 페이지"></nav>
+  <button type="button" id="logout" hidden>로그아웃</button>
+</aside>
+<main>
+<header><h1>Birthday English</h1><p>세계의 생일 풍습을 영어로 읽고, 듣고, 말해요.</p></header>
+<section id="home" class="card">
+  <h2 tabindex="-1">Home</h2>
+  <p>어휘와 문법을 익힌 뒤, 생일 이야기를 듣고 캠프 친구들과 인터뷰해요.</p>
+  <button type="button" class="primary" id="start" data-open="introduction" hidden>학습 시작 →</button>
+</section>
+<section id="introduction" class="card" hidden>
+  <h2 tabindex="-1">Introduction</h2><p>소개 영상은 추후 추가됩니다.</p>
+  <!-- Add the introduction video here. -->
+  <button type="button" class="primary" data-open="vocabulary">Vocabulary로 →</button>
+</section>
+<section id="review" class="card" hidden>
+  <h2 tabindex="-1">Review</h2>
+  <p>어휘 복습 현황과 문법 결과를 다시 열어 확인하세요.</p>
+  <div class="tiles">
+    <button type="button" data-open="vocabulary" data-view="review">어휘 복습 현황</button>
+    <button type="button" data-open="vocabulary" data-view="report">나의 학습 레포트</button>
+    <button type="button" data-open="grammar" data-view="4">문법 결과와 체크리스트</button>
+  </div>
+  <div id="review-notes"></div>
+</section>
+<div id="lessons" hidden></div>
+<p id="notice" class="status" role="status"></p>
+</main>
+</div>
+<script>
+const labels = {
+  home:"Home", introduction:"Introduction", vocabulary:"Vocabulary",
+  grammar:"Grammar", activity1:"Learning Activity 1", activity2:"Learning Activity 2",
+  review:"Review"
+};
+const $ = id => document.getElementById(id);
+let lessons = {};
+let student = null;
+let pending = null;
+const lastSaved = {};
+const streamlit = (type, fields={}) =>
+  window.parent.postMessage({isStreamlitMessage:true,type,...fields},"*");
+
+function send(action, fields={}) {
+  if (pending) return;
+  pending = {id:crypto.randomUUID?.() ?? Date.now()+"-"+Math.random().toString(36).slice(2),action,...fields};
+  streamlit("streamlit:setComponentValue",{value:pending,dataType:"json"});
+  updateControls();
+}
+
+function eachSnapshot() {
+  const result = {};
+  for (const [key,frame] of frames) {
+    const value=frame.contentWindow.lessonMetrics?.();
+    if (value && Object.keys(value).length) result[key]=value;
+  }
+  return result;
+}
+
+function saveProgress() {
+  if (!student || pending) return;
+  const snapshots=Object.fromEntries(Object.entries(eachSnapshot())
+    .filter(([key,value])=>JSON.stringify(value)!==lastSaved[key]));
+  if (Object.keys(snapshots).length) send("save",{snapshots});
+}
+
+function updateControls() {
+  $("start").hidden=$("logout").hidden=!student;
+  $("logout").disabled=Boolean(pending);
+  for (const btn of $("menu").children) btn.disabled=!student && btn.dataset.open!=="home";
+}
+
+window.addEventListener("message",event=>{
+  if (event.source!==window.parent || event.data?.type!=="streamlit:render") return;
+  const args=event.data.args;
+  lessons=args.documents;
+  if(pending && args.acknowledged===pending.id){
+    if(!args.notice)for(const [key,value] of Object.entries(pending.snapshots||{})){
+      lastSaved[key]=JSON.stringify(value);
+    }
+    pending=null;
+  }
+  if(student && !args.student){
+    openPage("home");
+    for(const frame of frames.values())frame.remove();
+    frames.clear();
+    for(const key of Object.keys(lastSaved))delete lastSaved[key];
+  }
+  student=args.student;
+  $("student-label").textContent=student
+    ? (student.name || "")+" · "+student.student_id
+    : "로그인 후 활동을 선택하세요.";
+  $("notice").textContent=args.notice || "";
+  updateControls();
+  if(!$("review-notes").children.length){
+    const reading=new DOMParser().parseFromString(lessons.activity1,"text/html");
+    const notes=reading.querySelector("aside.review");
+    if(notes)$("review-notes").append(notes);
+  }
+});
+
+$("logout").onclick=()=>{
+  const frame=frames.get(current);
+  if(frame?.dataset.loaded)frame.contentWindow.dispatchEvent(new Event("lessonpause"));
+  send("logout",{snapshots:eachSnapshot()});
+};
+window.setInterval(saveProgress,8000);
+const frames = new Map();
+let current = "";
+
+
+function openPage(key, view) {
+  if (!student && key !== "home") return;
+  const previous = frames.get(current);
+  if (previous && current !== key && previous.dataset.loaded) {
+    previous.contentWindow.dispatchEvent(new Event("lessonpause"));
+  }
+  if (previous && current !== key) saveProgress();
+  current = key;
+  for (const name of ["home","introduction","review"]) $(name).hidden = name !== key;
+  for (const [name,frame] of frames) frame.hidden = name !== key;
+  for (const button of $("menu").children) {
+    if (button.dataset.open === key) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  }
+  $("lessons").hidden = !Object.hasOwn(lessons,key);
+  if ($("lessons").hidden) {
+    $(key).querySelector("h2").focus({preventScroll:true});
+    return;
+  }
+  let frame = frames.get(key);
+  if (!frame) {
+    frame = document.createElement("iframe");
+    frame.title = labels[key];
+    frame.dataset.profile = JSON.stringify([student.class_id,student.student_id]);
+    frame.allow = "microphone; autoplay; fullscreen; encrypted-media; picture-in-picture";
+    frame.addEventListener("load", () => {
+      frame.dataset.loaded = "yes";
+      if (current === key) changeView(frame,key,frame.dataset.view);
+      delete frame.dataset.view;
+    });
+    frames.set(key,frame);
+    frame.srcdoc = lessons[key];
+    $("lessons").append(frame);
+  }
+  frame.hidden = false;
+  if (frame.dataset.loaded) {
+    frame.contentWindow.dispatchEvent(new Event("lessonresume"));
+    changeView(frame,key,view);
+  }
+  else if (view) frame.dataset.view = view;
+}
+
+function changeView(frame,key,view) {
+  if (!view) return;
+  if (key === "vocabulary") frame.contentWindow.goTab?.(view);
+  if (key === "grammar") frame.contentWindow.switchView?.(Number(view));
+}
+
+function menuButton(key) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = labels[key];
+  button.dataset.open = key;
+  return button;
+}
+
+for (const key of Object.keys(labels)) $("menu").append(menuButton(key));
+document.addEventListener("click",event => {
+  const button = event.target.closest("button[data-open]");
+  if (button) openPage(button.dataset.open,button.dataset.view);
+});
+openPage("home");
+updateControls();
+const reportHeight=()=>streamlit("streamlit:setFrameHeight",{height:document.querySelector(".shell").getBoundingClientRect().height+24});
+new ResizeObserver(reportHeight).observe(document.querySelector(".shell"));
+streamlit("streamlit:componentReady",{apiVersion:1});
+reportHeight();
+</script>
+</body>
+</html>
