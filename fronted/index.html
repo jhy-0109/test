@@ -138,7 +138,7 @@ window.addEventListener("message",event=>{
   updateControls();
   // Keep the visible content synchronized with the Streamlit multipage selection.
   const requestedPage = args.initial_page;
-  if (student && Object.hasOwn(labels, requestedPage) && current !== requestedPage) {
+  if (Object.hasOwn(labels, requestedPage) && current !== requestedPage) {
     openPage(requestedPage);
   }
   if(!$("review-notes").children.length){
