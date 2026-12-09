@@ -155,12 +155,12 @@ def lesson_document(key):
 
 
 def select_page(key, *, lesson=None):
-    # Keep the selected Streamlit multipage route explicit across switch_page().
+    # Streamlit session state is shared across multipage navigation. Keep the
+    # requested lesson here; query parameters can be stale after switch_page().
     valid_pages = {"home", "introduction", "vocabulary", "grammar", "activity1", "activity2", "review"}
     if key not in valid_pages:
         key = "home"
-    st.session_state.birthday_page = (key, lesson)
-    st.query_params["lesson_page"] = key
+    st.session_state["birthday_page"] = (key, lesson)
 
 
 def teacher(engine):
