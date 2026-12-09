@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday English</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf2;color:#70564e;font:1rem/1.6 system-ui,sans-serif}
+header,nav,main{width:min(1100px,calc(100% - 24px));margin:12px auto}
+header{padding:16px 22px;border-radius:24px;background:linear-gradient(120deg,#ffe4eb,#fff0d9);box-shadow:0 8px 24px #70564e17}
+h1,h2,h3,p{margin:.25em 0 .55em}
+nav{display:flex;flex-wrap:wrap;gap:7px}
+button{font:inherit;font-weight:700;min-height:44px;padding:7px 13px;color:#70564e;background:#fff;border:1px solid #ebdad2;border-radius:13px;cursor:pointer}
+button[aria-current=page],button.primary{background:#a94d6e;color:white}
+button:focus-visible{outline:3px solid #8b3960;outline-offset:2px}
+.card{padding:clamp(16px,4vw,32px);background:white;border:1px solid #f0e2dc;border-radius:22px;box-shadow:0 8px 24px #70564e17}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
+.tiles button{text-align:left;background:#fff0f4}
+iframe{display:block;width:100%;height:clamp(540px,75vh,980px);border:0;border-radius:15px;background:white}
+#lessons{min-width:0}
+[hidden]{display:none!important}
+li{margin-block:.3em}
+</style>
+</head>
+<body>
+<header><h1>🎁 Birthday English</h1><p>세계의 생일 풍습을 영어로 읽고, 듣고, 말해요.</p></header>
+<nav id="menu" aria-label="학습 페이지"></nav>
+<main>
+<section id="home" class="card">
+  <h2 tabindex="-1">Home</h2>
+  <p>어휘와 문법을 익힌 뒤, 생일 이야기를 듣고 캠프 친구들과 인터뷰해요.</p>
+  <button type="button" class="primary" data-open="introduction">학습 시작 →</button>
+  <div class="tiles" id="tiles"></div>
+</section>
+<section id="introduction" class="card" hidden>
+  <h2 tabindex="-1">Introduction</h2><p>소개 영상은 추후 추가됩니다.</p>
+  <!-- Add the introduction video here. -->
+  <button type="button" class="primary" data-open="vocabulary">Vocabulary로 →</button>
+</section>
+<section id="review" class="card" hidden>
+  <h2 tabindex="-1">Review</h2>
+  <p>어휘 복습 현황과 문법 결과를 다시 열어 확인하세요.</p>
+  <div class="tiles">
+    <button type="button" data-open="vocabulary" data-view="review">어휘 복습 현황</button>
+    <button type="button" data-open="vocabulary" data-view="report">나의 학습 레포트</button>
+    <button type="button" data-open="grammar" data-view="4">문법 결과와 체크리스트</button>
+  </div>
+  <div id="review-notes"></div>
+</section>
+<div id="lessons" hidden></div>
+</main>
+<script id="lesson-data" type="application/json">__LESSON_DOCUMENTS__</script>
+<script>
+const labels = {
+  home:"Home", introduction:"Introduction", vocabulary:"Vocabulary",
+  grammar:"Grammar", activity1:"Learning Activity 1", activity2:"Learning Activity 2",
+  review:"Review"
+};
+const lessons = JSON.parse(document.querySelector("#lesson-data").textContent);
+const frames = new Map();
+let current = "";
+const $ = id => document.getElementById(id);
+
+function openPage(key, view) {
+  const previous = frames.get(current);
+  if (previous && current !== key && previous.dataset.loaded) {
+    previous.contentWindow.dispatchEvent(new Event("lessonpause"));
+  }
+  current = key;
+  for (const name of ["home","introduction","review"]) $(name).hidden = name !== key;
+  for (const [name,frame] of frames) frame.hidden = name !== key;
+  for (const button of $("menu").children) {
+    if (button.dataset.open === key) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  }
+  $("lessons").hidden = !Object.hasOwn(lessons,key);
+  if ($("lessons").hidden) {
+    $(key).querySelector("h2").focus({preventScroll:true});
+    return;
+  }
+  let frame = frames.get(key);
+  if (!frame) {
+    frame = document.createElement("iframe");
+    frame.title = labels[key];
+    frame.allow = "microphone; autoplay; fullscreen; encrypted-media; picture-in-picture";
+    frame.addEventListener("load", () => {
+      frame.dataset.loaded = "yes";
+      if (current === key) changeView(frame,key,frame.dataset.view);
+      delete frame.dataset.view;
+    });
+    frames.set(key,frame);
+    frame.srcdoc = lessons[key];
+    $("lessons").append(frame);
+  }
+  frame.hidden = false;
+  if (frame.dataset.loaded) {
+    frame.contentWindow.dispatchEvent(new Event("lessonresume"));
+    changeView(frame,key,view);
+  }
+  else if (view) frame.dataset.view = view;
+}
+
+function changeView(frame,key,view) {
+  if (!view) return;
+  if (key === "vocabulary") frame.contentWindow.goTab?.(view);
+  if (key === "grammar") frame.contentWindow.switchView?.(Number(view));
+}
+
+function menuButton(key) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = labels[key];
+  button.dataset.open = key;
+  return button;
+}
+
+for (const key of Object.keys(labels)) {
+  $("menu").append(menuButton(key));
+  if (key !== "home") $("tiles").append(menuButton(key));
+}
+const reading = new DOMParser().parseFromString(lessons.activity1,"text/html");
+const notes = reading.querySelector("aside.review");
+if (notes) $("review-notes").append(notes);
+document.addEventListener("click",event => {
+  const button = event.target.closest("button[data-open]");
+  if (button) openPage(button.dataset.open,button.dataset.view);
+});
+openPage("home");
+</script>
+</body>
+</html>
