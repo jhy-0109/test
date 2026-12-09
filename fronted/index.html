@@ -136,6 +136,11 @@ window.addEventListener("message",event=>{
     : "로그인 후 활동을 선택하세요.";
   $("notice").textContent=args.notice || "";
   updateControls();
+  // Keep the visible content synchronized with the Streamlit multipage selection.
+  const requestedPage = args.initial_page;
+  if (student && Object.hasOwn(labels, requestedPage) && current !== requestedPage) {
+    openPage(requestedPage);
+  }
   if(!$("review-notes").children.length){
     const reading=new DOMParser().parseFromString(lessons.activity1,"text/html");
     const notes=reading.querySelector("aside.review");
