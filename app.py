@@ -8219,11 +8219,10 @@ def student_app(engine):
         )
 
     valid_pages = {"home", "introduction", "vocabulary", "grammar", "activity1", "activity2", "review"}
-    # The query parameter survives Streamlit's page switch and is the source
-    # of truth for the page requested from the native multipage sidebar.
-    requested_page = st.query_params.get("lesson_page")
-    session_page = st.session_state.get("birthday_page", ("home", None))[0]
-    selected_page = requested_page if requested_page in valid_pages else session_page
+    # The native multipage page sets this value before switching back to app.py.
+    # Do not prefer URL query parameters: they can retain an earlier page value.
+    page_state = st.session_state.get("birthday_page", ("home", None))
+    selected_page = page_state[0] if isinstance(page_state, tuple) and page_state else "home"
     if selected_page not in valid_pages:
         selected_page = "home"
     event = hub(documents=documents, initial_page=selected_page, student=student,
