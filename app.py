@@ -8218,8 +8218,13 @@ def student_app(engine):
             key="save_writing_pdf",
         )
 
-    selected_page = st.session_state.get("birthday_page", ("home", None))[0]
-    if selected_page not in {"home", "introduction", "vocabulary", "grammar", "activity1", "activity2", "review"}:
+    valid_pages = {"home", "introduction", "vocabulary", "grammar", "activity1", "activity2", "review"}
+    # The query parameter survives Streamlit's page switch and is the source
+    # of truth for the page requested from the native multipage sidebar.
+    requested_page = st.query_params.get("lesson_page")
+    session_page = st.session_state.get("birthday_page", ("home", None))[0]
+    selected_page = requested_page if requested_page in valid_pages else session_page
+    if selected_page not in valid_pages:
         selected_page = "home"
     event = hub(documents=documents, initial_page=selected_page, student=student,
                 saved_metrics=student_snapshots(engine, student),
